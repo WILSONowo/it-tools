@@ -37,7 +37,7 @@ const tools = computed<ToolCategory[]>(() => [
         <div class="text-wrapper">
           <div class="title">在线工具箱</div>
           <div class="divider" />
-          <div class="subtitle">共 {{ toolsByCategory.flatMap((c) => c.components).length }} 个在线工具软件</div>
+          <div class="subtitle">共 {{ toolsByCategory.flatMap((c) => c.components).length }} 个工具</div>
         </div>
       </router-link>
 
@@ -50,44 +50,32 @@ const tools = computed<ToolCategory[]>(() => [
           <collapsible-tool-menu :tools-by-category="tools" />
         </nav>
 
-        <div class="footer">
+        <footer class="footer">
           <div>
             在线工具箱
-
-            <n-button text tag="a" target="_blank" rel="noopener" type="primary" depth="3" :href="repoUrl">
+            <n-button
+              text
+              tag="a"
+              :href="commitSha ? `${repoUrl}/commit/${commitSha}` : repoUrl"
+              target="_blank"
+              rel="noopener"
+              type="primary"
+            >
               v{{ version }}
             </n-button>
-
-            <template v-if="commitSha && commitSha.length > 0">
-              -
-              <n-button
-                text
-                tag="a"
-                target="_blank"
-                rel="noopener"
-                type="primary"
-                depth="3"
-                :href="`${repoUrl}/commit/${commitSha}`"
-              >
-                {{ commitSha }}
-              </n-button>
-            </template>
           </div>
           <div class="footer-links">
             <router-link to="/about">关于</router-link>
-            <span class="dot">·</span>
+            <span aria-hidden="true">·</span>
             <a :href="repoUrl" target="_blank" rel="noopener">源码</a>
-            <span class="dot">·</span>
-            <span>所有处理均在浏览器本地完成</span>
           </div>
           <div>
             © {{ new Date().getFullYear() }}
-            <n-button text tag="a" target="_blank" rel="noopener" type="primary" :href="repoUrl">
-              {{ repoName }}
-            </n-button>
-            <span class="based-on">,基于 IT-Tools</span>
+            <n-button text tag="a" :href="repoUrl" target="_blank" rel="noopener" type="primary">{{
+              repoName
+            }}</n-button>
           </div>
-        </div>
+        </footer>
       </div>
     </template>
 
@@ -147,36 +135,36 @@ const tools = computed<ToolCategory[]>(() => [
 
 .footer {
   text-align: center;
-  color: #838587;
-  margin-top: 20px;
-  padding: 20px 0;
-  font-size: 12px;
+  margin-top: 16px;
+  padding: 12px 8px;
   line-height: 1.9;
+  color: v-bind('themeVars.textColor3');
+  font-size: 12px;
 
   .footer-links {
-    a {
-      color: inherit;
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-
-    .dot {
-      margin: 0 6px;
-      opacity: 0.5;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
-  .based-on {
-    opacity: 0.75;
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: v-bind('themeVars.textColor2');
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
   }
 }
 
 .sider-content {
   padding-top: 160px;
-  padding-bottom: 200px;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .hero-wrapper {

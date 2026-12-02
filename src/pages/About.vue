@@ -1,97 +1,120 @@
 <script setup lang="ts">
+import { useHead } from '@vueuse/head';
 import { config } from '@/config';
 import { toolsByCategory } from '@/tools';
-import { useHead } from '@vueuse/head';
-import { computed } from 'vue';
 
 useHead({ title: '关于 - 在线工具箱' });
 
 const repoUrl = config.app.repoUrl;
 const totalTools = toolsByCategory.reduce((sum, { components }) => sum + components.length, 0);
-const categorySummary = computed(() =>
-  toolsByCategory.map(({ name, components }) => `${name} ${components.length}`).join(' · '),
-);
 </script>
 
 <template>
-  <div class="about-page">
-    <n-h1>关于</n-h1>
+  <article class="about-page">
+    <n-h1>关于在线工具箱</n-h1>
+    <n-p>收录 {{ toolsByCategory.length }} 类工具，共 {{ totalTools }} 个。文本与文件在浏览器中处理。</n-p>
+    <n-p v-if="config.plausible.isTrackerEnabled">本站统计页面访问和搜索框使用次数。</n-p>
 
-    <n-p>
-      在线工具箱是一个开发者工具集合,目前共有 <strong>{{ totalTools }}</strong> 个工具,分为
-      {{ toolsByCategory.length }} 个分类。
-    </n-p>
-    <n-p class="categories">{{ categorySummary }}</n-p>
+    <section>
+      <n-h2>快捷键</n-h2>
+      <dl class="shortcuts">
+        <div>
+          <dt><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></dt>
+          <dd>搜索工具</dd>
+        </div>
+        <div>
+          <dt><kbd>Esc</kbd></dt>
+          <dd>关闭搜索列表</dd>
+        </div>
+        <div>
+          <dt><kbd>Tab</kbd></dt>
+          <dd>移至下一项</dd>
+        </div>
+      </dl>
+    </section>
 
-    <n-h2>所有处理都在本地完成</n-h2>
-    <n-p>
-      本站是纯前端应用:输入的内容、上传的文件都由浏览器在本地计算,不会发送到服务器,也不需要注册登录。唯一的例外是页面访问统计(若部署时开启),它只记录页面浏览量。
-    </n-p>
-
-    <n-h2>快捷键</n-h2>
-    <n-list>
-      <n-list-item>
-        <n-text code>Ctrl</n-text> / <n-text code>Cmd</n-text> + <n-text code>K</n-text>
-        <span class="hint">聚焦搜索框,可搜索全部工具</span>
-      </n-list-item>
-      <n-list-item>
-        <n-text code>Esc</n-text>
-        <span class="hint">关闭搜索下拉</span>
-      </n-list-item>
-      <n-list-item>
-        <n-text code>Tab</n-text>
-        <span class="hint">键盘焦点依次经过顶部导航、工具内容;侧栏菜单较长,可用首个「跳到主要内容」跳过</span>
-      </n-list-item>
-    </n-list>
-
-    <n-h2>开源与反馈</n-h2>
-    <n-p>
-      本项目基于
-      <n-button text tag="a" :href="repoUrl" target="_blank" rel="noopener" type="primary">IT-Tools</n-button>
-      (GNU GPLv3)定制,源码同样开源。发现 Bug 或想要新工具,欢迎在
-      <n-button text tag="a" :href="`${repoUrl}/issues`" target="_blank" rel="noopener" type="primary">
-        仓库 Issues
-      </n-button>
-      反馈。
-    </n-p>
-
-    <n-h2>技术栈</n-h2>
-    <n-p>
-      Vue 3 + TypeScript + naive-ui + UnoCSS,构建工具为 Vite;部分工具使用 ffmpeg.wasm、hash-wasm、node-forge
-      等开源库,完整列表见仓库中的 package.json。
-    </n-p>
-  </div>
+    <section>
+      <n-h2>开源与反馈</n-h2>
+      <n-p>
+        本站基于
+        <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener">IT-Tools</a>
+        开发，采用 GPLv3 许可证。
+      </n-p>
+      <div class="project-links">
+        <a :href="repoUrl" target="_blank" rel="noopener">项目源码</a>
+        <a :href="`${repoUrl}/issues`" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+    </section>
+  </article>
 </template>
 
 <style scoped lang="less">
 .about-page {
   max-width: 680px;
-  margin: 40px auto;
-  box-sizing: border-box;
+  margin: clamp(20px, 4vw, 40px) auto;
+  container-type: inline-size;
 
-  .n-h2 {
-    margin-bottom: 0;
+  section {
+    margin-top: 28px;
   }
 
-  .n-p {
-    text-align: justify;
+  h1,
+  h2,
+  p {
+    margin: 0 0 10px;
   }
 
-  .categories {
-    font-size: 13px;
-    opacity: 0.7;
-  }
-
-  .hint {
-    margin-left: 8px;
-    font-size: 13px;
-    opacity: 0.7;
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
   }
 }
 
-@media (max-width: 700px) {
-  .about-page {
-    margin: 12px auto;
+.shortcuts {
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+
+  > div {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 16px;
+    padding: 12px 16px;
   }
+
+  > div + div {
+    border-top: 1px solid var(--app-border);
+  }
+
+  dt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  kbd {
+    padding: 2px 6px;
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    font: 13px/1.5 var(--app-font-mono);
+  }
+}
+
+@container (max-width: 360px) {
+  .shortcuts > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 </style>

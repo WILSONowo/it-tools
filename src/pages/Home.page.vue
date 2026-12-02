@@ -59,7 +59,7 @@ function selectCategory(name: string) {
   <div class="home-page">
     <header class="home-hero">
       <n-h1 class="home-title">在线工具箱</n-h1>
-      <n-text class="home-subtitle"> {{ totalTools }} 个开发者工具,全部在你的浏览器本地运行,输入不会被上传。 </n-text>
+      <n-text class="home-subtitle">{{ toolsByCategory.length }} 个分类 · {{ totalTools }} 个工具</n-text>
     </header>
 
     <div v-if="config.showBanner" class="banner-wrapper">
