@@ -2,10 +2,12 @@
   <n-card title="文件哈希计算">
     <n-upload :show-file-list="false" :on-before-upload="onFilePicked" accept="*">
       <n-upload-dragger>
-        <div style="padding: 24px; text-align: center">
+        <div style="padding: var(--app-space-6); text-align: center">
           <n-icon size="40" :depth="3" :component="UploadIcon" />
           <n-text>点击或拖拽文件到此处(最大 1GB)</n-text>
-          <div style="opacity: 0.6; font-size: 12px">计算 MD5 / SHA-1 / SHA-256 / SHA-512 / SHA3 / SM3</div>
+          <div style="opacity: 0.6; font-size: var(--app-font-size-xs)">
+            计算 MD5 / SHA-1 / SHA-256 / SHA-512 / SHA3 / SM3
+          </div>
         </div>
       </n-upload-dragger>
     </n-upload>
@@ -18,7 +20,12 @@
     <div style="min-height: 40px">
       <div v-if="loading" style="padding: 10px">
         <n-text depth="2">正在分块计算...大文件可能较慢</n-text>
-        <n-progress type="line" :percentage="progress" indicator-placement="inside" style="margin-top: 8px" />
+        <n-progress
+          type="line"
+          :percentage="progress"
+          indicator-placement="inside"
+          style="margin-top: var(--app-space-2)"
+        />
       </div>
       <n-table v-else-if="results.length" size="small" :bordered="false">
         <thead>
@@ -30,7 +37,7 @@
         <tbody>
           <tr v-for="row in results" :key="row.algorithm">
             <td style="white-space: nowrap; width: 110px">{{ row.algorithm }}</td>
-            <td style="font-family: monospace; word-break: break-all">
+            <td style="font-family: var(--app-font-mono); word-break: break-all">
               <n-input-group>
                 <input-copyable :value="row.hash" readonly />
               </n-input-group>

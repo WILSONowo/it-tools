@@ -1,6 +1,6 @@
 <template>
   <n-card>
-    <n-alert type="info" :show-icon="false" style="margin-bottom: 16px">
+    <n-alert type="info" :show-icon="false" style="margin-bottom: var(--app-space-4)">
       将图片转换为 ICO 图标。可多选生成尺寸(16-256),并选择缩放或裁剪填充。全部在浏览器本地完成。
     </n-alert>
 
@@ -14,19 +14,19 @@
       <n-upload-dragger style="padding: 30px 0">
         <n-icon size="46" :depth="3" :component="UploadIcon" />
         <n-p style="margin: 10px 0 0">将文件拖入此处或者点击按钮选择图片</n-p>
-        <n-text depth="3" style="font-size: 12px">无需上传文件,100% 安全,支持多个文件</n-text>
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">无需上传文件,100% 安全,支持多个文件</n-text>
       </n-upload-dragger>
     </n-upload>
 
     <template v-if="queue.length > 0">
-      <n-space :size="8" wrap style="margin: 12px 0">
+      <n-space :size="8" wrap style="margin: var(--app-space-3) 0">
         <n-tag v-for="(f, i) in queue" :key="f.name + i" closable :bordered="false" @close="queue.splice(i, 1)">
           {{ f.name }}
         </n-tag>
       </n-space>
     </template>
 
-    <n-grid cols="1 700:2" x-gap="20" y-gap="16" responsive="screen" style="margin-top: 16px">
+    <n-grid cols="1 700:2" x-gap="20" y-gap="16" style="margin-top: var(--app-space-4)">
       <n-gi>
         <n-form-item label="图标大小" label-placement="top" style="margin: 0">
           <n-checkbox-group v-model:value="sizes">

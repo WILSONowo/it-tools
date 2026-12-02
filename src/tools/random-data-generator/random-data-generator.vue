@@ -6,7 +6,7 @@
       </n-form-item>
 
       <template v-if="kind === 'integer' || kind === 'float'">
-        <n-grid y-gap="16" cols="2 700:4" x-gap="12" responsive="screen">
+        <n-grid y-gap="16" cols="2 700:4" x-gap="12">
           <n-gi>
             <n-form-item label="最小值">
               <n-input-number v-model:value="min" style="width: 100%" />
@@ -52,10 +52,10 @@
       readonly
       placeholder="点击生成按钮生成数据..."
       spellcheck="false"
-      style="font-family: monospace"
+      style="font-family: var(--app-font-mono)"
     />
 
-    <n-space justify="center" style="margin-top: 16px">
+    <n-space justify="center" style="margin-top: var(--app-space-4)">
       <n-button type="primary" @click="generate">生成</n-button>
       <n-button secondary :disabled="!output" @click="copy">复制</n-button>
     </n-space>

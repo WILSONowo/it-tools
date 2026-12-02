@@ -1,7 +1,7 @@
 <template>
   <n-card>
     <!-- 顶部参数行 -->
-    <n-grid y-gap="16" cols="1 800:4" x-gap="12" responsive="screen">
+    <n-grid y-gap="16" cols="1 760:4" x-gap="12">
       <n-gi>
         <n-form-item label="密钥长度" label-placement="top">
           <n-select v-model:value="bits" :options="lengthOptions" />
@@ -23,21 +23,23 @@
       v-if="bitsValidationAttrs.validationStatus === 'error'"
       type="error"
       :show-icon="false"
-      style="margin-top: 8px"
+      style="margin-top: var(--app-space-2)"
     >
       {{ bitsValidationAttrs.feedback }}
     </n-alert>
-    <n-alert v-if="isInsecureKeySize(bits)" type="warning" :show-icon="false" style="margin-top: 8px">
+    <n-alert v-if="isInsecureKeySize(bits)" type="warning" :show-icon="false" style="margin-top: var(--app-space-2)">
       {{ bits }} 位 RSA 密钥已不安全(512 位可在数小时内分解,1024 位已被各大标准弃用),仅可用于测试;实际使用请选择 2048
       位或以上。
     </n-alert>
-    <n-alert v-if="generateError" type="error" :show-icon="false" style="margin-top: 8px">
+    <n-alert v-if="generateError" type="error" :show-icon="false" style="margin-top: var(--app-space-2)">
       {{ generateError }}
     </n-alert>
 
     <!-- 结果区 -->
     <template v-if="certs.publicKeyPem || certs.privateKeyPem">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin: 20px 0 10px">
+      <div
+        style="display: flex; align-items: center; justify-content: space-between; margin: var(--app-space-5) 0 10px"
+      >
         <n-h3 style="margin: 0">密钥对生成结果</n-h3>
         <n-button text type="primary" @click="downloadZip">下载 ZIP</n-button>
       </div>
@@ -49,7 +51,7 @@
           readonly
           :autosize="{ minRows: 6 }"
           spellcheck="false"
-          style="font-family: monospace; font-size: 12px"
+          style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
         />
       </n-form-item>
       <n-form-item label="私钥" label-placement="top">
@@ -59,7 +61,7 @@
           readonly
           :autosize="{ minRows: 8 }"
           spellcheck="false"
-          style="font-family: monospace; font-size: 12px"
+          style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
         />
       </n-form-item>
       <n-space justify="center" style="margin-top: 14px">

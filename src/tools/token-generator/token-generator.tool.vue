@@ -1,6 +1,6 @@
 <template>
   <n-card>
-    <n-alert type="info" :show-icon="false" style="margin-bottom: 16px">
+    <n-alert type="info" :show-icon="false" style="margin-bottom: var(--app-space-4)">
       说明:可生成指定字符集的随机字符串,常用于令牌、验证码、临时 ID 等;可批量生成。
     </n-alert>
 
@@ -30,7 +30,7 @@
         <n-input v-model:value="exclude" placeholder="可选,如 0O1lI" style="max-width: 480px" />
       </n-form-item>
 
-      <n-space justify="center" style="margin: 12px 0 16px">
+      <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
         <n-button type="primary" @click="generate">生成</n-button>
         <n-button secondary :disabled="!result" @click="copy">复制结果</n-button>
         <n-button secondary :disabled="!result" @click="download">下载</n-button>
@@ -39,23 +39,7 @@
     </n-form>
 
     <n-text depth="2" style="display: block; margin-bottom: 6px">生成结果</n-text>
-    <div
-      class="result-box"
-      style="
-        min-height: 250px;
-        max-height: 1000px;
-        overflow-y: auto;
-        white-space: pre-wrap;
-        word-break: break-all;
-        font-family: 'Consolas', 'Courier New', monospace;
-        font-size: 16px;
-        line-height: 24px;
-        background-color: rgba(128, 128, 128, 0.08);
-        border: 1px solid rgba(128, 128, 128, 0.25);
-        border-radius: 4px;
-        padding: 12px 14px;
-      "
-    >
+    <div class="app-result-box result-box">
       {{ result || '点击"生成"生成结果' }}
     </div>
   </n-card>
@@ -135,3 +119,12 @@ function clear() {
 
 generate();
 </script>
+
+<style scoped>
+.result-box {
+  min-height: 150px;
+  max-height: 420px;
+  font-size: var(--app-font-size-lg);
+  line-height: 1.7;
+}
+</style>

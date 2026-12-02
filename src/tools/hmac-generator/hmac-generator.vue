@@ -4,7 +4,10 @@
       <n-input v-model:value="plainText" type="textarea" placeholder="输入要计算哈希的文本..." />
     </n-form-item>
     <n-form-item label="密钥">
-      <n-input v-model:value="secret" placeholder="输入密钥..." />
+      <n-space :size="8" align="center" style="width: 100%">
+        <n-input v-model:value="secret" placeholder="输入密钥..." style="flex: 1" />
+        <example-button @fill="fillExample" />
+      </n-space>
     </n-form-item>
     <n-space item-style="flex:1 1 0">
       <n-form-item label="哈希函数">
@@ -54,6 +57,7 @@ import { computedAsync } from '@vueuse/core';
 import { enc, HmacMD5, HmacRIPEMD160, HmacSHA1, HmacSHA224, HmacSHA256, HmacSHA384, HmacSHA512, lib } from 'crypto-js';
 import { createHMAC, createSHA3 } from 'hash-wasm';
 import { ref } from 'vue';
+import ExampleButton from '@/components/ExampleButton.vue';
 import { convertHexToBin } from '../hash-text/hash-text.service';
 
 // crypto-js's HmacSHA3 is HMAC over pre-standard Keccak, so SHA3 goes through hash-wasm.
@@ -88,6 +92,13 @@ function formatWithEncoding(words: lib.WordArray, encoding: Encoding) {
 const plainText = ref('');
 const secret = ref('');
 const hashFunction = ref<keyof typeof algos>('SHA256');
+
+// 常见用法:用固定密钥给一段"待签名"的消息算 HMAC
+function fillExample() {
+  plainText.value = 'POST /api/v1/orders\n{"id":1024,"amount":99.5}';
+  secret.value = 'your-256-bit-secret';
+}
+
 const encoding = ref<Encoding>('Hex');
 const hmac = computedAsync(
   async () => formatWithEncoding(await algos[hashFunction.value](plainText.value, secret.value), encoding.value),

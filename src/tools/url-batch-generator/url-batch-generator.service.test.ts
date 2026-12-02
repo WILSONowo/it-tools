@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   countCombinations,
+  describeVarConfig,
   generateComboUrls,
   generateTemplateUrls,
   parseVarConfig,
@@ -45,5 +46,45 @@ describe('url-batch-generator', () => {
   it('fills templates', () => {
     const { urls } = generateTemplateUrls({ template: 'https://e.com/{{a}}-{{b}}/{{a}}', config: 'a = x | y\nb = 1' });
     expect(urls).toEqual(['https://e.com/x-1/x', 'https://e.com/y-1/y']);
+  });
+
+  describe('describeVarConfig', () => {
+    it('explains valid lines and counts combinations', () => {
+      const summary = describeVarConfig('id = 1 | 2 | 3\ntype = a | b');
+      expect(summary.validLineCount).toBe(2);
+      expect(summary.ignoredLineCount).toBe(0);
+      expect(summary.combinationCount).toBe(6);
+      expect(summary.lines.map(({ name, values }) => [name, values])).toEqual([
+        ['id', ['1', '2', '3']],
+        ['type', ['a', 'b']],
+      ]);
+    });
+
+    it('marks lines that parseVarConfig would silently drop', () => {
+      const summary = describeVarConfig('id = 1\nno equals sign\n = x\nempty = \n  ');
+      expect(summary.validLineCount).toBe(1);
+      expect(summary.ignoredLineCount).toBe(3);
+      expect(summary.lines.filter(({ status }) => status === 'ignored').map(({ reason }) => reason)).toEqual([
+        '缺少 = 号',
+        '参数名为空',
+        '没有取值',
+      ]);
+    });
+
+    it('counts only the last valid definition of a repeated parameter', () => {
+      const config = 'id=1|2\nid=3\nid=';
+      const summary = describeVarConfig(config);
+      expect(summary.validLineCount).toBe(1);
+      expect(summary.ignoredLineCount).toBe(2);
+      expect(summary.combinationCount).toBe(1);
+      expect(summary.lines[0].reason).toContain('第 2 行');
+      expect(generateComboUrls({ base: 'https://example.com', config }).urls).toEqual(['https://example.com?id=3']);
+    });
+
+    it('returns zero combinations when nothing parses', () => {
+      const summary = describeVarConfig('\n\n');
+      expect(summary.variables.size).toBe(0);
+      expect(summary.combinationCount).toBe(0);
+    });
   });
 });

@@ -1,6 +1,6 @@
 <template>
   <n-card title="JSON → Java / C# / Go 实体">
-    <n-grid y-gap="16" cols="1 700:2" x-gap="20" responsive="screen">
+    <n-grid y-gap="16" cols="1 700:2" x-gap="20">
       <n-gi>
         <n-form label-placement="top">
           <n-form-item label="JSON 输入" :feedback="feedback" :validation-status="status">
@@ -10,12 +10,12 @@
               :autosize="{ minRows: 12 }"
               placeholder='{ "id": 1, "name": "demo", "email": "a@b.c", "tags": ["x","y"], "meta": { "enabled": true, "score": 4.5 } }'
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
 
           <n-form-item label="语言">
-            <n-radio-group v-model:value="language" style="margin-bottom: 12px">
+            <n-radio-group v-model:value="language" style="margin-bottom: var(--app-space-3)">
               <n-radio-button value="java">Java</n-radio-button>
               <n-radio-button value="csharp">C#</n-radio-button>
               <n-radio-button value="go">Go</n-radio-button>
@@ -23,7 +23,7 @@
           </n-form-item>
 
           <n-form-item label="类名">
-            <n-input v-model:value="className" placeholder="MyEntity" style="font-family: monospace" />
+            <n-input v-model:value="className" placeholder="MyEntity" style="font-family: var(--app-font-mono)" />
           </n-form-item>
 
           <n-space>
@@ -42,11 +42,11 @@
               readonly
               :autosize="{ minRows: 12 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 12px">
+        <n-space justify="center" style="margin-top: var(--app-space-3)">
           <n-button secondary @click="copy">复制输出</n-button>
           <n-button secondary :disabled="!output" @click="clear">清空</n-button>
         </n-space>

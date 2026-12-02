@@ -9,17 +9,18 @@
           placeholder='// a comment
 { name: "it-tools", tags: ["json", "dev"], count: 5, }'
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-form>
 
-    <n-space justify="center" style="margin: 12px 0 16px">
+    <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
+      <example-button @fill="input = EXAMPLE_JSON5" />
       <n-button secondary type="primary" @click="prettyMode = true">格式化</n-button>
       <n-button secondary @click="prettyMode = false">压缩</n-button>
     </n-space>
 
-    <n-alert v-if="nonFiniteValues.length > 0" type="warning" style="margin-bottom: 12px">
+    <n-alert v-if="nonFiniteValues.length > 0" type="warning" style="margin-bottom: var(--app-space-3)">
       JSON 不支持 Infinity、-Infinity 和 NaN,以下值在输出中会变为 null:{{ nonFiniteValues.join(', ') }}
     </n-alert>
 
@@ -31,10 +32,10 @@
         :autosize="{ minRows: 6 }"
         placeholder="结果..."
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
       />
     </n-form-item>
-    <n-space justify="center" align="center" style="margin-top: 12px">
+    <n-space justify="center" align="center" style="margin-top: var(--app-space-3)">
       <n-tag v-if="parsedOk" type="success" :bordered="false">有效的 JSON5</n-tag>
       <n-tag v-if="parsedOk" :bordered="false">{{ typeLabel }}</n-tag>
       <n-button secondary @click="copy">复制输出</n-button>
@@ -47,7 +48,17 @@
 import { computed, ref } from 'vue';
 import JSON5 from 'json5';
 import { useCopy } from '@/composable/copy';
+import ExampleButton from '@/components/ExampleButton.vue';
 import { findNonFiniteNumbers, getJson5TypeLabel } from './json5-formatter.service';
+
+// 故意带注释、单引号、尾逗号与 Infinity,一眼看出 JSON5 与 JSON 的差别
+const EXAMPLE_JSON5 = `{
+  // 支持注释
+  name: '在线工具箱',
+  tools: 108,
+  tags: ['json', 'json5', 'dev',],
+  limits: { max: Infinity, min: -Infinity, nan: NaN },
+}`;
 
 const input = ref('{\n  // the tools\n  name: "it-tools",\n  version: 1,\n  tags: ["json", "dev",],\n}');
 const prettyMode = ref(true);

@@ -1,6 +1,6 @@
 <template>
   <editor v-model:html="html" />
-  <n-space align="center" style="margin: 12px 0">
+  <n-space align="center" style="margin: var(--app-space-3) 0">
     <n-switch v-model:value="showCode" />
     <span>显示 HTML 源码</span>
   </n-space>

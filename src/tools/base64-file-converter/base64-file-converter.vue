@@ -1,5 +1,5 @@
 <template>
-  <n-grid y-gap="16" cols="1 800:2" x-gap="16" responsive="screen" style="align-items: start">
+  <n-grid y-gap="16" cols="1 800:2" x-gap="16" style="align-items: start">
     <n-gi>
       <n-card title="Base64 转文件">
         <n-form label-placement="top">
@@ -10,11 +10,11 @@
               placeholder="在此粘贴文件的 Base64 字符串..."
               :autosize="{ minRows: 10 }"
               spellcheck="false"
-              style="font-family: monospace; font-size: 13px"
+              style="font-family: var(--app-font-mono); font-size: var(--app-font-size-sm)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 20px">
+        <n-space justify="center" style="margin-top: var(--app-space-5)">
           <n-button
             type="primary"
             :disabled="base64Input === '' || !base64InputValidation.isValid"
@@ -40,7 +40,7 @@
                 <div mb-2>
                   <n-icon size="35" :depth="3" :component="Upload" />
                 </div>
-                <n-text style="font-size: 14px"> 点击或将文件拖拽到此处上传 </n-text>
+                <n-text style="font-size: var(--app-font-size-base)"> 点击或将文件拖拽到此处上传 </n-text>
               </n-upload-dragger>
             </n-upload>
           </n-form-item>
@@ -52,11 +52,11 @@
               placeholder="文件的 Base64 将显示在这里"
               :autosize="{ minRows: 5 }"
               spellcheck="false"
-              style="font-family: monospace; font-size: 13px"
+              style="font-family: var(--app-font-mono); font-size: var(--app-font-size-sm)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 16px">
+        <n-space justify="center" style="margin-top: var(--app-space-4)">
           <n-button secondary @click="copyFileBase64()">复制</n-button>
         </n-space>
       </n-card>

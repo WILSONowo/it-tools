@@ -1,132 +1,104 @@
 <template>
-  <div v-for="{ name, tools, isCollapsed } of menuOptions" :key="name">
-    <n-text tag="div" depth="3" class="category-name" @click="toggleCategoryCollapse({ name })">
-      <n-icon :component="ChevronRight" :class="{ rotated: isCollapsed }" size="16" />
-
-      <span>
-        {{ name }}
-      </span>
-    </n-text>
-
-    <n-collapse-transition :show="!isCollapsed">
-      <div class="menu-wrapper">
-        <div class="toggle-bar" @click="toggleCategoryCollapse({ name })" />
-
-        <n-menu
-          class="menu"
-          :value="(route.name as string)"
-          :collapsed-width="64"
-          :collapsed-icon-size="22"
-          :options="tools"
-          :indent="8"
-          :default-expand-all="true"
-        />
-      </div>
-    </n-collapse-transition>
+  <div v-for="group in toolsByCategory" :key="group.name" class="menu-group">
+    <button
+      type="button"
+      class="category-name"
+      :aria-expanded="expanded === group.name"
+      @click="expanded = expanded === group.name ? null : group.name"
+    >
+      <n-icon :component="ChevronRight" class="chevron" />
+      <span>{{ group.name }}</span>
+      <span class="group-count">{{ group.components.length }}</span>
+    </button>
+    <div v-if="expanded === group.name" class="category-links">
+      <router-link v-for="tool in group.components" :key="tool.path" :to="tool.path">
+        {{ tool.name }}
+      </router-link>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Tool, ToolCategory } from '@/tools/tools.types';
-import { ChevronRight } from '@vicons/tabler';
-import { useStorage } from '@vueuse/core';
+import { computed, nextTick, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useThemeVars } from 'naive-ui';
-import { toRefs, computed, h } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
-import { isBooleanRecord, safeJsonSerializer } from '@/utils/storage';
-import MenuIconItem from './MenuIconItem.vue';
+import { ChevronRight } from '@vicons/tabler';
+import { toolsWithCategory, toolsByCategory as categories } from '@/tools';
+import type { ToolCategory } from '@/tools/tools.types';
 
-const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), { toolsByCategory: () => [] });
-const { toolsByCategory } = toRefs(props);
+defineProps<{ toolsByCategory: ToolCategory[] }>();
 const route = useRoute();
+const theme = useThemeVars();
+const expanded = ref<string | null>(null);
+const routeCategory = computed(() => {
+  if (route.meta.isTool) return toolsWithCategory.find((tool) => tool.path === route.path)?.category;
+  if (route.path === '/') return categories.find((group) => group.name === route.query.category)?.name;
+  return undefined;
+});
 
-const makeLabel = (tool: Tool) => () => h(RouterLink, { to: tool.path }, { default: () => tool.name });
-const makeIcon = (tool: Tool) => () => h(MenuIconItem, { tool });
-
-const collapsedCategories = useStorage<Record<string, boolean>>(
-  'menu-tool-option:collapsed-categories',
-  {},
-  undefined,
-  {
-    deep: true,
-    serializer: safeJsonSerializer<Record<string, boolean>>(() => ({}), isBooleanRecord),
+watch(
+  [() => route.path, routeCategory],
+  async () => {
+    expanded.value = routeCategory.value ?? null;
+    await nextTick();
+    const link = document.querySelector<HTMLElement>('.category-links [aria-current="page"]');
+    const scroller = link?.closest('.n-scrollbar-container, .n-layout-scroll-container');
+    if (!link || !scroller) return;
+    const bounds = scroller.getBoundingClientRect();
+    const row = link.getBoundingClientRect();
+    if (row.bottom > bounds.bottom || row.top < bounds.top)
+      scroller.scrollTop += row.top - bounds.top - bounds.height / 2;
   },
+  { immediate: true },
 );
-
-function toggleCategoryCollapse({ name }: { name: string }) {
-  collapsedCategories.value[name] = !collapsedCategories.value[name];
-}
-
-const menuOptions = computed(() =>
-  toolsByCategory.value.map(({ name, components }) => ({
-    name: name,
-    isCollapsed: collapsedCategories.value[name],
-    tools: components.map((tool) => ({
-      label: makeLabel(tool),
-      icon: makeIcon(tool),
-      key: tool.name,
-    })),
-  })),
-);
-
-const themeVars = useThemeVars();
 </script>
 
-<style scoped lang="less">
-.category-name {
-  font-size: 0.93em;
-  padding: 12px 0 0px 0;
-  cursor: pointer;
-
+<style scoped>
+.category-name,
+.category-links a {
+  box-sizing: border-box;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  .n-icon {
-    transition: transform ease 0.5s;
-    transform: rotate(90deg);
-    margin: 0 10px 0 7px;
-    opacity: 0.5;
-
-    &.rotated {
-      transform: rotate(0deg);
-    }
-  }
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
 }
-
-.menu-wrapper {
-  display: flex;
-  flex-direction: row;
-  .menu {
-    flex: 1;
-    margin-bottom: 5px;
-
-    ::v-deep(.n-menu-item-content::before) {
-      left: 0;
-      right: 13px;
-    }
-  }
-
-  .toggle-bar {
-    width: 24px;
-    opacity: 0.1;
-    transition: opacity ease 0.2s;
-    position: relative;
-    cursor: pointer;
-
-    &::before {
-      width: 2px;
-      height: 100%;
-      content: ' ';
-      background-color: v-bind('themeVars.textColor3');
-      border-radius: 2px;
-      position: absolute;
-      top: 0;
-      left: 14px;
-    }
-
-    &:hover {
-      opacity: 0.5;
-    }
-  }
+.category-name {
+  font: inherit;
+  font-weight: 600;
+  gap: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+.group-count {
+  margin-left: auto;
+  color: v-bind('theme.textColor2');
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.category-name[aria-expanded='true'] .chevron {
+  transform: rotate(90deg);
+}
+.category-links {
+  margin: 0 8px 8px 20px;
+  border-left: 1px solid var(--app-border);
+}
+.category-links a {
+  padding: 6px 12px;
+  line-height: 1.4;
+}
+.category-name:hover,
+.category-links a:hover {
+  background: var(--app-surface);
+}
+.category-links a[aria-current='page'] {
+  background: var(--app-surface);
+  color: v-bind('theme.primaryColor');
+  font-weight: 600;
+  box-shadow: inset 3px 0 currentColor;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <n-grid y-gap="16" cols="1 1100:2" x-gap="16" responsive="screen" style="width: 100%">
+  <n-grid y-gap="16" cols="1 800:2" x-gap="16" style="width: 100%">
     <n-gi>
       <n-card title="加密">
         <n-form-item label="输入文本" label-placement="top">
@@ -10,7 +10,7 @@
             :autosize="{ minRows: 7, maxRows: 14 }"
           />
         </n-form-item>
-        <n-grid y-gap="16" cols="1 500:3" x-gap="12" responsive="screen" style="margin-top: 12px">
+        <n-grid y-gap="16" cols="1 500:3" x-gap="12" style="margin-top: var(--app-space-3)">
           <n-gi span="1">
             <n-form-item label="输入密钥" label-placement="top">
               <n-input v-model:value="cypherSecret" placeholder="密钥" />
@@ -25,7 +25,7 @@
             </n-form-item>
           </n-gi>
         </n-grid>
-        <n-form-item label="加密结果" label-placement="top" style="margin: 12px 0 0">
+        <n-form-item label="加密结果" label-placement="top" style="margin: var(--app-space-3) 0 0">
           <n-input
             :value="cypherOutput"
             type="textarea"
@@ -50,7 +50,7 @@
             :autosize="{ minRows: 7, maxRows: 14 }"
           />
         </n-form-item>
-        <n-grid y-gap="16" cols="1 500:3" x-gap="12" responsive="screen" style="margin-top: 12px">
+        <n-grid y-gap="16" cols="1 500:3" x-gap="12" style="margin-top: var(--app-space-3)">
           <n-gi span="1">
             <n-form-item label="输入密钥" label-placement="top">
               <n-input v-model:value="decryptSecret" placeholder="密钥" />
@@ -65,10 +65,10 @@
             </n-form-item>
           </n-gi>
         </n-grid>
-        <n-alert v-if="decryptResult.error" type="error" :show-icon="false" style="margin-top: 12px">
+        <n-alert v-if="decryptResult.error" type="error" :show-icon="false" style="margin-top: var(--app-space-3)">
           {{ decryptResult.error }}
         </n-alert>
-        <n-form-item label="解密结果" label-placement="top" style="margin: 12px 0 0">
+        <n-form-item label="解密结果" label-placement="top" style="margin: var(--app-space-3) 0 0">
           <n-input
             :value="decryptOutput"
             type="textarea"

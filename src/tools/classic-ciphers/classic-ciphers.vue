@@ -13,12 +13,12 @@
             />
           </n-form-item>
         </n-form>
-        <n-form label-placement="left" label-width="64" style="margin-top: 16px">
+        <n-form label-placement="left" label-width="64" style="margin-top: var(--app-space-4)">
           <n-form-item label="偏移量">
             <n-input-number v-model:value="caesarShift" :min="-25" :max="25" style="width: 120px" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 16px 0">
+        <n-space justify="center" style="margin: var(--app-space-4) 0">
           <n-button type="primary" @click="caesarEncrypt">加密</n-button>
           <n-button type="primary" @click="caesarDecrypt">解密</n-button>
         </n-space>
@@ -30,7 +30,7 @@
               :autosize="{ minRows: 3 }"
               readonly
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
@@ -45,7 +45,7 @@
           :autosize="{ minRows: 6 }"
           readonly
           spellcheck="false"
-          style="font-family: monospace; margin-top: 12px; font-size: 12px"
+          style="font-family: var(--app-font-mono); margin-top: var(--app-space-3); font-size: var(--app-font-size-xs)"
         />
       </n-tab-pane>
 
@@ -61,16 +61,18 @@
             />
           </n-form-item>
         </n-form>
-        <n-form label-placement="left" label-width="64" style="margin-top: 16px">
+        <n-form label-placement="left" label-width="64" style="margin-top: var(--app-space-4)">
           <n-form-item label="密钥">
             <n-input v-model:value="vigKey" placeholder="LEMON" style="width: 200px" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 16px 0">
+        <n-space justify="center" style="margin: var(--app-space-4) 0">
           <n-button type="primary" @click="vigEncrypt">加密</n-button>
           <n-button type="primary" @click="vigDecrypt">解密</n-button>
         </n-space>
-        <n-alert v-if="vigError" type="error" :show-icon="false" style="margin-bottom: 12px">{{ vigError }}</n-alert>
+        <n-alert v-if="vigError" type="error" :show-icon="false" style="margin-bottom: var(--app-space-3)">{{
+          vigError
+        }}</n-alert>
         <n-form label-placement="top">
           <n-form-item label="结果">
             <n-input
@@ -79,7 +81,7 @@
               :autosize="{ minRows: 3 }"
               readonly
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>

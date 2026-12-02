@@ -23,11 +23,11 @@
       :autosize="{ minRows: 5, maxRows: 16 }"
       readonly
       placeholder="生成结果..."
-      style="font-family: monospace"
+      style="font-family: var(--app-font-mono)"
       spellcheck="false"
     />
 
-    <n-space justify="center" style="margin-top: 16px">
+    <n-space justify="center" style="margin-top: var(--app-space-4)">
       <n-button type="primary" secondary @click="generate">生成</n-button>
       <n-button secondary :disabled="!output" @click="downloadHex">下载为 HEX</n-button>
       <n-button secondary :disabled="!output" @click="downloadBin">下载为 BIN</n-button>

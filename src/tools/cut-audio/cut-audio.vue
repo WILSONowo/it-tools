@@ -4,8 +4,8 @@
     <n-upload :accept="accept" :show-file-list="false" :on-before-upload="job.onPick" style="width: 100%">
       <n-upload-dragger style="padding: 26px 0">
         <n-icon size="44" :depth="3" :component="UploadIcon" />
-        <n-p style="margin: 8px 0 0">点击选择或将音频文件拖到此处</n-p>
-        <n-text depth="3" style="font-size: 12px">支持 MP3 / WAV / M4A / FLAC / OGG / AAC 等</n-text>
+        <n-p style="margin: var(--app-space-2) 0 0">点击选择或将音频文件拖到此处</n-p>
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">支持 MP3 / WAV / M4A / FLAC / OGG / AAC 等</n-text>
       </n-upload-dragger>
     </n-upload>
 
@@ -18,20 +18,20 @@
     </template>
 
     <!-- 起止时间 -->
-    <n-grid v-if="file" cols="1 700:2" x-gap="16" y-gap="8" responsive="screen" style="margin-top: 16px">
+    <n-grid v-if="file" cols="1 700:2" x-gap="16" y-gap="8" style="margin-top: var(--app-space-4)">
       <n-gi>
         <n-form-item label="开始时间" label-placement="top" style="margin: 0">
-          <n-input v-model:value="startTime" placeholder="00:00:00.000" style="font-family: monospace" />
+          <n-input v-model:value="startTime" placeholder="00:00:00.000" style="font-family: var(--app-font-mono)" />
         </n-form-item>
       </n-gi>
       <n-gi>
         <n-form-item label="结束时间(留空=到末尾)" label-placement="top" style="margin: 0">
-          <n-input v-model:value="endTime" placeholder="00:00:30.000" style="font-family: monospace" />
+          <n-input v-model:value="endTime" placeholder="00:00:30.000" style="font-family: var(--app-font-mono)" />
         </n-form-item>
       </n-gi>
     </n-grid>
 
-    <n-space justify="center" style="margin: 16px 0">
+    <n-space justify="center" style="margin: var(--app-space-4) 0">
       <n-button type="primary" :loading="processing" :disabled="!file" @click="start">开始裁剪</n-button>
       <n-button v-if="processing" secondary type="warning" @click="job.cancel">取消</n-button>
       <n-button secondary @click="job.reset">清空</n-button>
@@ -47,9 +47,9 @@
 
     <!-- 结果 -->
     <template v-if="output">
-      <n-h3 style="margin: 16px 0 8px">裁剪结果({{ output.name }},{{ formatBytes(output.size) }})</n-h3>
+      <n-h3 style="margin: var(--app-space-4) 0 8px">裁剪结果({{ output.name }},{{ formatBytes(output.size) }})</n-h3>
       <audio :src="output.url" controls style="width: 100%" />
-      <n-space justify="center" style="margin-top: 12px">
+      <n-space justify="center" style="margin-top: var(--app-space-3)">
         <n-button type="primary" secondary @click="job.download">下载</n-button>
         <n-button secondary @click="job.clearOutput">删除</n-button>
       </n-space>

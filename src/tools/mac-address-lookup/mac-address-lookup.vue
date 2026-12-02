@@ -20,7 +20,7 @@
       <n-form-item label="厂商信息:" label-placement="top">
         <n-alert v-if="loadError" type="error" :show-icon="false" style="width: 100%">
           厂商数据库加载失败:{{ loadError }}
-          <n-button size="small" secondary style="margin-left: 8px" @click="loadDatabase">重试</n-button>
+          <n-button size="small" secondary style="margin-left: var(--app-space-2)" @click="loadDatabase">重试</n-button>
         </n-alert>
         <n-space v-else-if="db === null" align="center" style="width: 100%; min-height: 80px">
           <n-spin size="small" />

@@ -1,6 +1,6 @@
 <template>
   <n-card title="随机 JSON 数据生成器">
-    <n-grid y-gap="16" cols="1 700:2" x-gap="20" responsive="screen">
+    <n-grid y-gap="16" cols="1 700:2" x-gap="20">
       <n-gi>
         <n-form label-placement="top" :show-feedback="false">
           <n-form-item label="根类型">
@@ -8,24 +8,24 @@
           </n-form-item>
 
           <template v-if="rootType !== 'array'">
-            <n-form-item label="字段数量" style="margin-top: 16px">
+            <n-form-item label="字段数量" style="margin-top: var(--app-space-4)">
               <n-input-number v-model:value="fieldCount" :min="1" :max="30" style="width: 100%" />
             </n-form-item>
           </template>
 
-          <n-form-item v-if="rootType === 'array'" label="数组长度" style="margin-top: 16px">
+          <n-form-item v-if="rootType === 'array'" label="数组长度" style="margin-top: var(--app-space-4)">
             <n-input-number v-model:value="arrayLength" :min="1" :max="200" style="width: 100%" />
           </n-form-item>
 
-          <n-form-item label="最大嵌套深度(1 = 不嵌套)" style="margin-top: 16px">
+          <n-form-item label="最大嵌套深度(1 = 不嵌套)" style="margin-top: var(--app-space-4)">
             <n-input-number v-model:value="depth" :min="1" :max="4" style="width: 100%" />
           </n-form-item>
 
-          <n-form-item label="字段类型" style="margin-top: 16px">
+          <n-form-item label="字段类型" style="margin-top: var(--app-space-4)">
             <n-select v-model:value="fieldType" :options="fieldOptions" multiple />
           </n-form-item>
 
-          <n-space justify="center" style="margin-top: 16px">
+          <n-space justify="center" style="margin-top: var(--app-space-4)">
             <n-button type="primary" @click="generate">生成</n-button>
             <n-button secondary @click="minified = !minified">{{ minified ? '格式化' : '压缩' }}</n-button>
           </n-space>
@@ -40,10 +40,10 @@
             :autosize="{ minRows: 14 }"
             readonly
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
-        <n-space justify="center" style="margin-top: 12px">
+        <n-space justify="center" style="margin-top: var(--app-space-3)">
           <n-button secondary @click="copy">复制</n-button>
         </n-space>
       </n-gi>

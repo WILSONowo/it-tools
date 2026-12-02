@@ -8,26 +8,26 @@
               <n-input
                 v-model:value="intInput"
                 placeholder="如 305419896 或 0x12345678"
-                style="font-family: monospace"
+                style="font-family: var(--app-font-mono)"
               />
             </n-form-item>
             <n-form-item label="宽度">
               <n-select v-model:value="width" :options="widthOptions" style="width: 120px" />
             </n-form-item>
           </n-space>
-          <n-space justify="center" style="margin: 8px 0 12px">
+          <n-space justify="center" style="margin: var(--app-space-2) 0 12px">
             <n-button type="primary" @click="intToBytes">转换</n-button>
           </n-space>
         </n-form>
         <n-grid cols="2" x-gap="12" responsive="screen" style="width: 100%">
           <n-gi>
             <n-form-item label="大端 (Big-Endian)">
-              <n-input :value="bigEndian" readonly style="font-family: monospace" />
+              <n-input :value="bigEndian" readonly style="font-family: var(--app-font-mono)" />
             </n-form-item>
           </n-gi>
           <n-gi>
             <n-form-item label="小端 (Little-Endian)">
-              <n-input :value="littleEndian" readonly style="font-family: monospace" />
+              <n-input :value="littleEndian" readonly style="font-family: var(--app-font-mono)" />
             </n-form-item>
           </n-gi>
         </n-grid>
@@ -40,22 +40,22 @@
             <n-input
               v-model:value="hexInput"
               placeholder="如 12 34 56 78 或 0x12345678"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
-          <n-space justify="center" style="margin: 8px 0 12px">
+          <n-space justify="center" style="margin: var(--app-space-2) 0 12px">
             <n-button type="primary" @click="bytesToInt">转换</n-button>
           </n-space>
         </n-form>
         <n-grid cols="2" x-gap="12" responsive="screen" style="width: 100%">
           <n-gi>
             <n-form-item label="大端读取">
-              <n-input :value="beNum" readonly style="font-family: monospace" />
+              <n-input :value="beNum" readonly style="font-family: var(--app-font-mono)" />
             </n-form-item>
           </n-gi>
           <n-gi>
             <n-form-item label="小端读取">
-              <n-input :value="leNum" readonly style="font-family: monospace" />
+              <n-input :value="leNum" readonly style="font-family: var(--app-font-mono)" />
             </n-form-item>
           </n-gi>
         </n-grid>

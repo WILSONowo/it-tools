@@ -13,8 +13,12 @@
       <n-tooltip v-if="value" trigger="hover">
         <template #trigger>
           <div class="copy-button" :class="[copyPlacement]">
-            <n-button circle secondary size="large" @click="onCopyClicked">
-              <n-icon size="22" :component="Copy" />
+            <n-button circle secondary size="large" :aria-label="tooltipText" @click="onCopyClicked">
+              <n-icon
+                size="22"
+                :component="statusIcon"
+                :class="{ 'copy-ok': status === 'copied', 'copy-failed': status === 'failed' }"
+              />
             </n-button>
           </div>
         </template>
@@ -22,21 +26,25 @@
       </n-tooltip>
     </n-card>
     <n-space v-if="copyPlacement === 'outside'" justify="center" mt-4>
-      <n-button secondary @click="onCopyClicked"> {{ tooltipText }} </n-button>
+      <n-button secondary @click="onCopyClicked">
+        <n-icon size="16" :component="statusIcon" class="mr-1" />
+        {{ status === 'copied' ? '已复制' : tooltipText }}
+      </n-button>
     </n-space>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Copy } from '@vicons/tabler';
+import { AlertTriangle, Check, Copy } from '@vicons/tabler';
 import { useElementSize } from '@vueuse/core';
 import hljs from 'highlight.js/lib/core';
 import jsonHljs from 'highlight.js/lib/languages/json';
 import sqlHljs from 'highlight.js/lib/languages/sql';
 import xmlHljs from 'highlight.js/lib/languages/xml';
 import yamlHljs from 'highlight.js/lib/languages/yaml';
-import { ref, toRefs } from 'vue';
-import { copyToClipboard } from '@/utils/clipboard';
+import { useMessage } from 'naive-ui';
+import { computed, toRefs } from 'vue';
+import { useCopyFeedback } from '@/composable/copy';
 
 hljs.registerLanguage('sql', sqlHljs);
 hljs.registerLanguage('json', jsonHljs);
@@ -62,15 +70,26 @@ const { value, language, followHeightOf, copyPlacement, copyMessage } = toRefs(p
 // followHeightOf is a ref (from toRefs); useElementSize handles a null element.
 const { height } = useElementSize(followHeightOf);
 
-const tooltipText = ref(copyMessage.value);
+const message = useMessage();
+const { status, copy } = useCopyFeedback();
+
+const tooltipText = computed(() => {
+  if (status.value === 'copied') return '已复制';
+  if (status.value === 'failed') return '复制失败,请手动复制';
+  return copyMessage.value;
+});
+const statusIcon = computed(() =>
+  status.value === 'copied' ? Check : status.value === 'failed' ? AlertTriangle : Copy,
+);
 
 async function onCopyClicked() {
-  const ok = await copyToClipboard(value.value ?? '');
-  tooltipText.value = ok ? '已复制' : '复制失败,请手动复制';
-
-  setTimeout(() => {
-    tooltipText.value = copyMessage.value;
-  }, 2000);
+  const ok = await copy(value.value ?? '');
+  // 触屏上 tooltip 不可见,用全局提示兜底
+  if (ok) {
+    message.success('已复制');
+  } else {
+    message.error('复制失败:浏览器不允许访问剪贴板,请手动选择文本复制');
+  }
 }
 </script>
 
@@ -99,5 +118,13 @@ async function onCopyClicked() {
       display: none;
     }
   }
+}
+
+.copy-ok {
+  color: #18a058;
+}
+
+.copy-failed {
+  color: #d03050;
 }
 </style>

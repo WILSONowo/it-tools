@@ -12,7 +12,7 @@
       </n-form-item>
     </n-form>
 
-    <n-grid y-gap="16" cols="1 600:2" x-gap="12" responsive="screen" style="margin-top: 16px">
+    <n-grid y-gap="16" cols="1 600:2" x-gap="12" style="margin-top: var(--app-space-4)">
       <n-gi>
         <n-form label-placement="left" label-width="64">
           <n-form-item label="模式">
@@ -32,11 +32,11 @@
         </n-form>
       </n-gi>
     </n-grid>
-    <div style="margin-top: 8px">
+    <div style="margin-top: var(--app-space-2)">
       <n-checkbox v-model:checked="nonZhSpace">中英文间加空格</n-checkbox>
     </div>
 
-    <n-space justify="center" style="margin: 12px 0">
+    <n-space justify="center" style="margin: var(--app-space-3) 0">
       <n-button type="primary" secondary :disabled="output === ''" @click="copy">复制结果</n-button>
     </n-space>
 
@@ -48,7 +48,7 @@
           :autosize="{ minRows: 4 }"
           readonly
           spellcheck="false"
-          style="font-family: monospace; font-size: 13px"
+          style="font-family: var(--app-font-mono); font-size: var(--app-font-size-sm)"
         />
       </n-form-item>
     </n-form>

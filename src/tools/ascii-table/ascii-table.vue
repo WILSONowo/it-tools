@@ -5,36 +5,42 @@
       <n-checkbox v-model:checked="onlyPrintable">仅可打印字符</n-checkbox>
       <n-checkbox v-model:checked="onlyExtended">包含扩展字符 (128-255,ISO-8859-1)</n-checkbox>
     </n-space>
-    <n-text v-if="onlyExtended" depth="3" style="display: block; margin-bottom: 10px; font-size: 12px">
+    <n-text
+      v-if="onlyExtended"
+      depth="3"
+      style="display: block; margin-bottom: 10px; font-size: var(--app-font-size-xs)"
+    >
       128-255 按 ISO-8859-1(Latin-1)显示,与 Unicode 码位 U+0080–U+00FF 一一对应;其中 128-159 为 C1 控制字符。注意这不是
       DOS 代码页 437(CP437)的制表符/图形字符。
     </n-text>
 
-    <n-table size="small">
-      <thead>
-        <tr>
-          <th>十进制</th>
-          <th>十六进制</th>
-          <th>二进制</th>
-          <th>字符</th>
-          <th>HTML 实体</th>
-          <th>名称</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in filtered" :key="item.dec">
-          <td style="font-family: monospace">{{ item.dec }}</td>
-          <td style="font-family: monospace">{{ item.hex }}</td>
-          <td style="font-family: monospace; font-size: 12px">{{ item.bin }}</td>
-          <td style="font-family: monospace; text-align: center">
-            <span v-if="item.printable" style="font-size: 15px">{{ item.char }}</span>
-            <n-tag v-else size="small" :bordered="false" type="warning">{{ item.control }}</n-tag>
-          </td>
-          <td style="font-family: monospace">{{ item.entity }}</td>
-          <td>{{ item.name }}</td>
-        </tr>
-      </tbody>
-    </n-table>
+    <div class="table-scroll">
+      <n-table size="small" style="min-width: 520px">
+        <thead>
+          <tr>
+            <th>十进制</th>
+            <th>十六进制</th>
+            <th>二进制</th>
+            <th>字符</th>
+            <th>HTML 实体</th>
+            <th>名称</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in filtered" :key="item.dec">
+            <td style="font-family: var(--app-font-mono)">{{ item.dec }}</td>
+            <td style="font-family: var(--app-font-mono)">{{ item.hex }}</td>
+            <td style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)">{{ item.bin }}</td>
+            <td style="font-family: var(--app-font-mono); text-align: center">
+              <span v-if="item.printable" style="font-size: var(--app-font-size-md)">{{ item.char }}</span>
+              <n-tag v-else size="small" :bordered="false" type="warning">{{ item.control }}</n-tag>
+            </td>
+            <td style="font-family: var(--app-font-mono)">{{ item.entity }}</td>
+            <td>{{ item.name }}</td>
+          </tr>
+        </tbody>
+      </n-table>
+    </div>
   </n-card>
 </template>
 
@@ -191,3 +197,11 @@ const filtered = computed(() => {
   });
 });
 </script>
+
+<style scoped lang="less">
+.table-scroll {
+  overflow-x: auto;
+  // 窄屏时表格内容过宽,允许横向滚动而不是把整页顶宽
+  -webkit-overflow-scrolling: touch;
+}
+</style>

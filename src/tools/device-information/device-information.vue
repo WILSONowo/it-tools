@@ -1,9 +1,9 @@
 <template>
   <n-card v-for="{ name, information } in sections" :key="name" :title="name">
     <n-form label-placement="top" :show-feedback="false">
-      <n-grid cols="1 400:2" x-gap="16" y-gap="8" responsive="screen">
+      <n-grid cols="1 400:2" x-gap="16" y-gap="8">
         <n-gi v-for="{ label, value: { value } } in information" :key="label">
-          <n-form-item :label="label" style="margin-bottom: 8px">
+          <n-form-item :label="label" style="margin-bottom: var(--app-space-2)">
             <n-input
               :value="value ?? ''"
               readonly
@@ -108,7 +108,7 @@ const sections = [
 <style lang="less" scoped>
 .information {
   .label {
-    font-size: 14px;
+    font-size: var(--app-font-size-base);
     opacity: 0.8;
     line-height: 1;
     margin-bottom: 5px;

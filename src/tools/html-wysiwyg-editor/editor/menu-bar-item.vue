@@ -1,7 +1,7 @@
 <template>
   <n-tooltip trigger="hover">
     <template #trigger>
-      <n-button circle quaternary :type="isActive?.() ? 'primary' : 'default'" @click="action">
+      <n-button circle quaternary :type="isActive?.() ? 'primary' : 'default'" :aria-label="title" @click="action">
         <template #icon>
           <n-icon :component="icon" />
         </template>

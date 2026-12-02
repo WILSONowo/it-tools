@@ -7,7 +7,7 @@
             <n-input v-model:value="numberInput" placeholder="例如 123456.78" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 8px 0 16px">
+        <n-space justify="center" style="margin: var(--app-space-2) 0 16px">
           <n-button secondary type="primary" @click="toCapital">转换为大写</n-button>
           <n-button secondary @click="sampleNumbers">常用示例</n-button>
         </n-space>
@@ -22,7 +22,7 @@
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 8px">
+        <n-space justify="center" style="margin-top: var(--app-space-2)">
           <n-button secondary @click="copyCapital">复制</n-button>
         </n-space>
       </n-tab-pane>
@@ -33,7 +33,7 @@
             <n-input v-model:value="cnInput" placeholder="例如 壹佰贰拾叁万肆仟伍佰陆拾柒元捌角玖分" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 8px 0 16px">
+        <n-space justify="center" style="margin: var(--app-space-2) 0 16px">
           <n-button secondary type="primary" @click="toNumber">转换为数字</n-button>
         </n-space>
         <n-form label-placement="left" label-width="120" :show-feedback="false">
@@ -41,7 +41,7 @@
             <n-input :value="numberOutput" readonly placeholder="123456.78" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 8px">
+        <n-space justify="center" style="margin-top: var(--app-space-2)">
           <n-button secondary @click="copyNumber">复制</n-button>
         </n-space>
       </n-tab-pane>

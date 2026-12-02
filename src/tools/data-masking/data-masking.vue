@@ -12,10 +12,10 @@
       </n-form-item>
     </n-form>
 
-    <n-form label-placement="left" label-width="120" :show-feedback="false" style="margin: 16px 0">
+    <n-form label-placement="left" label-width="120" :show-feedback="false" style="margin: var(--app-space-4) 0">
       <n-form-item label="脱敏规则">
         <n-checkbox-group v-model:value="rules">
-          <n-grid y-gap="16" cols="2 600:3" x-gap="12" responsive="screen" style="width: 100%">
+          <n-grid y-gap="16" cols="2 600:3" x-gap="12" style="width: 100%">
             <n-gi>
               <n-checkbox value="phone">手机号</n-checkbox>
             </n-gi>
@@ -53,7 +53,7 @@
         :autosize="{ minRows: 6 }"
         readonly
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
       />
     </n-form-item>
   </n-card>

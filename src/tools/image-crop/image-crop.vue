@@ -14,7 +14,7 @@
       <n-upload-dragger style="padding: 40px 0">
         <n-icon size="48" :depth="3" :component="UploadIcon" />
         <n-p style="margin: 10px 0 0">点击选择,或将图片拖拽到此处</n-p>
-        <n-text depth="3" style="font-size: 12px">支持 jpg / jpeg / png / gif / webp 等</n-text>
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">支持 jpg / jpeg / png / gif / webp 等</n-text>
       </n-upload-dragger>
     </n-upload>
 
@@ -26,7 +26,7 @@
             <img ref="imgEl" :src="imgSrc" alt="crop" />
           </div>
 
-          <n-space align="center" style="margin-top: 12px" :wrap="true" :size="16">
+          <n-space align="center" style="margin-top: var(--app-space-3)" :wrap="true" :size="16">
             <n-form-item label="裁剪形状" label-placement="left" label-width="80" style="margin: 0">
               <n-radio-group v-model:value="shape" @update:value="reinitCropper">
                 <n-radio-button value="rect">矩形</n-radio-button>
@@ -38,7 +38,7 @@
             </n-form-item>
           </n-space>
 
-          <n-space v-if="sizeKey === 'custom'" align="center" style="margin-top: 8px" :size="12">
+          <n-space v-if="sizeKey === 'custom'" align="center" style="margin-top: var(--app-space-2)" :size="12">
             <n-form-item label="像素宽度" label-placement="left" label-width="80" style="margin: 0">
               <n-input-number v-model:value="customW" :min="1" style="width: 120px" @update:value="applyCustom" />
             </n-form-item>
@@ -61,7 +61,7 @@
               <n-text v-else depth="3">拖动选框,预览实时更新</n-text>
             </div>
             <n-divider style="margin: 10px 0" />
-            <div style="font-size: 13px; line-height: 1.9">
+            <div style="font-size: var(--app-font-size-sm); line-height: 1.9">
               <div>文件名称:{{ fileName }}</div>
               <div>文件类型:{{ fileType }}</div>
               <div>文件大小:{{ formatBytes(fileSize) }}</div>
@@ -374,8 +374,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 16px;
-  margin-top: 4px;
+  gap: var(--app-space-4);
+  margin-top: var(--app-space-1);
   width: 100%;
 }
 .crop-left {

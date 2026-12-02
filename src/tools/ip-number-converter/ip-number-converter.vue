@@ -8,18 +8,18 @@
               v-model:value="ipInput"
               placeholder="192.168.1.1 或 2001:db8::1"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
-          <n-space justify="center" style="margin-bottom: 12px">
+          <n-space justify="center" style="margin-bottom: var(--app-space-3)">
             <n-button type="primary" secondary @click="convertToNumber">转换</n-button>
           </n-space>
         </n-form>
         <n-form-item label="十进制数字">
-          <n-input :value="decimalOutput" readonly style="font-family: monospace" />
+          <n-input :value="decimalOutput" readonly style="font-family: var(--app-font-mono)" />
         </n-form-item>
         <n-form-item label="十六进制">
-          <n-input :value="hexOutput" readonly style="font-family: monospace" />
+          <n-input :value="hexOutput" readonly style="font-family: var(--app-font-mono)" />
         </n-form-item>
       </n-tab-pane>
 
@@ -30,7 +30,7 @@
               v-model:value="numInput"
               placeholder="3232235777"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-form-item label="类型">
@@ -39,12 +39,12 @@
               <n-radio-button value="ipv6">IPv6</n-radio-button>
             </n-radio-group>
           </n-form-item>
-          <n-space justify="center" style="margin-bottom: 12px">
+          <n-space justify="center" style="margin-bottom: var(--app-space-3)">
             <n-button type="primary" secondary @click="convertToIp">转换</n-button>
           </n-space>
         </n-form>
         <n-form-item label="IP 地址">
-          <n-input :value="ipOutput" readonly style="font-family: monospace" />
+          <n-input :value="ipOutput" readonly style="font-family: var(--app-font-mono)" />
         </n-form-item>
       </n-tab-pane>
     </n-tabs>

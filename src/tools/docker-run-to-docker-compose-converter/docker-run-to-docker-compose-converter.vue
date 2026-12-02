@@ -3,7 +3,7 @@
     <n-form-item label="docker run 命令:" :show-feedback="false">
       <n-input
         v-model:value="dockerRun"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
         type="textarea"
         placeholder="要转换的 docker run 命令..."
         rows="3"

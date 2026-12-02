@@ -26,7 +26,7 @@ async function handleClick() {
 
 <style scoped lang="less">
 .ip {
-  font-family: monospace;
+  font-family: var(--app-font-mono);
   cursor: pointer;
 }
 </style>

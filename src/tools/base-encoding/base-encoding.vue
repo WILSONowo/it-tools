@@ -1,9 +1,9 @@
 <template>
   <n-card title="Base 编码转换">
-    <n-grid cols="1 700:2" x-gap="20" y-gap="16" responsive="screen">
+    <n-grid cols="1 700:2" x-gap="20" y-gap="16">
       <n-gi>
         <n-form label-placement="top">
-          <n-form-item label="编码类型" style="margin-bottom: 8px">
+          <n-form-item label="编码类型" style="margin-bottom: var(--app-space-2)">
             <n-radio-group v-model:value="algo">
               <n-radio-button value="base16">Base16</n-radio-button>
               <n-radio-button value="base32">Base32</n-radio-button>
@@ -12,7 +12,7 @@
               <n-radio-button value="base85">Base85</n-radio-button>
             </n-radio-group>
           </n-form-item>
-          <n-form-item label="输入" style="margin-bottom: 8px">
+          <n-form-item label="输入" style="margin-bottom: var(--app-space-2)">
             <n-input
               v-model:value="input"
               type="textarea"
@@ -27,14 +27,14 @@
           </n-space>
         </n-form>
         <n-alert v-if="error" type="error" :show-icon="false" style="margin-top: 10px">{{ error }}</n-alert>
-        <n-form-item label="输出" style="margin-top: 8px">
+        <n-form-item label="输出" style="margin-top: var(--app-space-2)">
           <n-input
             :value="output"
             type="textarea"
             readonly
             :autosize="{ minRows: 4 }"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
         <n-space justify="center">

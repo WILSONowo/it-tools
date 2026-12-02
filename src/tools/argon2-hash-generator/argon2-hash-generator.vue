@@ -2,19 +2,23 @@
   <n-card title="生成哈希">
     <n-form label-placement="top">
       <n-form-item label="字符串">
-        <n-input
-          v-model:value="input"
-          placeholder="输入要哈希的字符串..."
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          :input-props="{
-            'data-test-id': 'input',
-          }"
-        />
+        <n-space :size="8" align="center" style="width: 100%">
+          <n-input
+            v-model:value="input"
+            placeholder="输入要哈希的字符串..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            style="flex: 1"
+            :input-props="{
+              'data-test-id': 'input',
+            }"
+          />
+          <example-button @fill="input = EXAMPLE_TEXT" />
+        </n-space>
       </n-form-item>
-      <n-grid y-gap="16" cols="1 600:2" x-gap="12" responsive="screen" style="margin-top: 16px">
+      <n-grid y-gap="16" cols="1 600:2" x-gap="12" style="margin-top: var(--app-space-4)">
         <n-gi>
           <n-form-item label="迭代次数" label-placement="left" label-width="100">
             <n-input-number v-model:value="iterations" placeholder="迭代次数..." :min="1" style="width: 100%" />
@@ -32,15 +36,17 @@
           </n-form-item>
         </n-gi>
       </n-grid>
-      <n-alert v-if="hashError" type="error" :show-icon="false" style="margin-top: 8px">{{ hashError }}</n-alert>
-      <n-form-item label="哈希结果" label-placement="top" style="margin-top: 16px">
+      <n-alert v-if="hashError" type="error" :show-icon="false" style="margin-top: var(--app-space-2)">{{
+        hashError
+      }}</n-alert>
+      <n-form-item label="哈希结果" label-placement="top" style="margin-top: var(--app-space-4)">
         <n-input
           :value="hashed"
           :loading="hashing"
           readonly
           type="textarea"
           :autosize="{ minRows: 3 }"
-          style="font-family: 'Consolas', monospace; font-size: 14px"
+          style="font-family: var(--app-font-mono); font-size: var(--app-font-size-base)"
           placeholder="在上方输入字符串以生成哈希..."
           :input-props="{
             'data-test-id': 'hash',
@@ -48,7 +54,7 @@
         />
       </n-form-item>
     </n-form>
-    <n-space justify="center" style="margin-top: 16px">
+    <n-space justify="center" style="margin-top: var(--app-space-4)">
       <n-button secondary :disabled="!hashed" @click="copy"> 复制哈希 </n-button>
     </n-space>
   </n-card>
@@ -68,7 +74,7 @@
           }"
         />
       </n-form-item>
-      <n-form-item label="哈希" label-placement="top" style="margin-top: 16px">
+      <n-form-item label="哈希" label-placement="top" style="margin-top: var(--app-space-4)">
         <n-input
           v-model:value="compareHash"
           placeholder="输入要比对的哈希..."
@@ -81,8 +87,10 @@
           }"
         />
       </n-form-item>
-      <n-alert v-if="compareError" type="error" :show-icon="false" style="margin-top: 8px">{{ compareError }}</n-alert>
-      <n-form-item label="是否匹配" label-placement="top" style="margin-top: 16px" :show-feedback="false">
+      <n-alert v-if="compareError" type="error" :show-icon="false" style="margin-top: var(--app-space-2)">{{
+        compareError
+      }}</n-alert>
+      <n-form-item label="是否匹配" label-placement="top" style="margin-top: var(--app-space-4)" :show-feedback="false">
         <span data-test-id="do-they-match">
           <n-tag v-if="comparing" :bordered="false" round>计算中...</n-tag>
           <n-tag v-else-if="compareMatch" :bordered="false" type="success" round>匹配</n-tag>
@@ -97,11 +105,14 @@
 import { ref } from 'vue';
 import { watchDebounced } from '@vueuse/core';
 import { useCopy } from '@/composable/copy';
+import ExampleButton from '@/components/ExampleButton.vue';
 import { ARGON2_MAX_MEMORY_KIB, argon2Compare, argon2Hash } from './argon2.service';
 
 const DEBOUNCE_MS = 300;
 
 const input = ref('');
+// 常见的"需要哈希的密码"示例,避免用户面对空输入框不知从何下手
+const EXAMPLE_TEXT = 'correct-horse-battery-staple';
 const iterations = ref<number | null>(32);
 const memorySize = ref<number | null>(512);
 const hashLength = ref<number | null>(32);

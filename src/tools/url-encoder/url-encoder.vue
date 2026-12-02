@@ -1,5 +1,5 @@
 <template>
-  <n-grid y-gap="16" cols="1 1100:2" x-gap="16" responsive="screen" style="width: 100%">
+  <n-grid y-gap="16" cols="1 800:2" x-gap="16" style="width: 100%">
     <n-gi>
       <n-card title="URL 编码">
         <n-form-item
@@ -26,6 +26,7 @@
         </n-form-item>
 
         <n-space justify="center">
+          <example-button @fill="encodeInput = EXAMPLE_URL" />
           <n-button secondary @click="copyEncoded">复制</n-button>
         </n-space>
       </n-card>
@@ -56,6 +57,7 @@
         </n-form-item>
 
         <n-space justify="center">
+          <example-button @fill="decodeInput = EXAMPLE_ENCODED_URL" />
           <n-button secondary @click="copyDecoded">复制</n-button>
         </n-space>
       </n-card>
@@ -69,6 +71,10 @@ import { useValidation } from '@/composable/validation';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
 import { computed, ref } from 'vue';
+import ExampleButton from '@/components/ExampleButton.vue';
+
+const EXAMPLE_URL = 'https://example.com/搜索?q=在线 工具&page=2';
+const EXAMPLE_ENCODED_URL = 'https://example.com/%E6%90%9C%E7%B4%A2?q=%E5%9C%A8%E7%BA%BF%20%E5%B7%A5%E5%85%B7&page=2';
 
 const encodeInput = ref('Hello world :)');
 const encodeOutput = computed(() => withDefaultOnError(() => encodeURIComponent(encodeInput.value), ''));

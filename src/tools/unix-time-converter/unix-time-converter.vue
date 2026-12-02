@@ -1,5 +1,5 @@
 <template>
-  <n-grid cols="1 700:2" x-gap="20" y-gap="20" responsive="screen">
+  <n-grid cols="1 700:2" x-gap="20" y-gap="20">
     <n-gi>
       <n-card title="时间戳 → 日期">
         <n-form label-placement="top">
@@ -17,11 +17,12 @@
             </n-radio-group>
             <template #feedback> 自动:绝对值 ≥ 1e11 视为毫秒,否则视为秒 </template>
           </n-form-item>
-          <n-space justify="center" style="margin-top: 4px">
+          <n-space justify="center" style="margin-top: var(--app-space-1)">
+            <example-button @fill="tsInput = EXAMPLE_TIMESTAMP" />
             <n-button type="primary" :disabled="formattedDate === ''" @click="copyDate">复制日期</n-button>
           </n-space>
         </n-form>
-        <n-form-item label="结果:" label-placement="top" style="margin-top: 16px">
+        <n-form-item label="结果:" label-placement="top" style="margin-top: var(--app-space-4)">
           <n-input :value="formattedDate" type="textarea" readonly :autosize="{ minRows: 2 }" placeholder="日期..." />
         </n-form-item>
       </n-card>
@@ -40,13 +41,14 @@
           <n-form-item label="时区:">
             <n-select v-model:value="timeZone" :options="timezoneOptions" filterable />
           </n-form-item>
-          <n-space justify="center" style="margin-top: 4px">
+          <n-space justify="center" style="margin-top: var(--app-space-1)">
+            <example-button @fill="dateInput = EXAMPLE_DATE" />
             <n-button type="primary" @click="useNow">使用当前时间</n-button>
             <n-button secondary :disabled="secondsOutput === ''" @click="copySeconds">复制秒</n-button>
             <n-button secondary :disabled="msOutput === ''" @click="copyMs">复制毫秒</n-button>
           </n-space>
         </n-form>
-        <n-form-item label="时间戳(秒):" label-placement="top" style="margin-top: 16px">
+        <n-form-item label="时间戳(秒):" label-placement="top" style="margin-top: var(--app-space-4)">
           <n-input :value="secondsOutput" readonly />
         </n-form-item>
         <n-form-item label="时间戳(毫秒):" label-placement="top">
@@ -60,6 +62,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useCopy } from '@/composable/copy';
+import ExampleButton from '@/components/ExampleButton.vue';
 import {
   formatInZone,
   formatTimestampInZone,
@@ -67,6 +70,9 @@ import {
   resolveTimestampMs,
   type TimestampType,
 } from './unix-time-converter.service';
+
+const EXAMPLE_TIMESTAMP = '1700000000';
+const EXAMPLE_DATE = '2026-12-01 09:30:00';
 
 const tsInput = ref('1700000000');
 const tsType = ref<TimestampType>('auto');

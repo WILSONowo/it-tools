@@ -2,7 +2,7 @@
   <n-scrollbar style="flex: 1" x-scrollable>
     <n-space :wrap="false" style="flex: 1" justify="center" :size="0">
       <div v-for="(suite, index) of suites" :key="index">
-        <n-card style="width: 292px; margin: 0 8px 5px">
+        <n-card style="width: min(292px, 86vw); margin: 0 8px 5px">
           <n-form-item label="套件名称:" :show-feedback="false" label-placement="left">
             <n-input v-model:value="suite.title" placeholder="套件名称..." />
           </n-form-item>
@@ -20,7 +20,7 @@
             </template>
             删除套件
           </n-button>
-          <n-button quaternary @click="suites.splice(index + 1, 0, { data: [0], title: `Suite ${suites.length + 1}` })">
+          <n-button quaternary @click="suites.splice(index + 1, 0, { data: [0], title: `套件 ${suites.length + 1}` })">
             <template #icon>
               <n-icon :component="Plus" depth="3" />
             </template>
@@ -31,9 +31,9 @@
     </n-space>
   </n-scrollbar>
 
-  <div style="flex: 0 0 100%; margin-top: 16px">
+  <div style="flex: 0 0 100%; margin-top: var(--app-space-4)">
     <div style="max-width: 600px; margin: 0 auto">
-      <n-space justify="space-between" align="center" style="margin-bottom: 12px">
+      <n-space justify="space-between" align="center" style="margin-bottom: var(--app-space-3)">
         <n-form-item label="单位:" label-placement="left" :show-feedback="false">
           <n-input v-model:value="unit" placeholder="单位(如: ms)" style="width: 160px" />
         </n-form-item>
@@ -41,15 +41,15 @@
           quaternary
           @click="
             suites = [
-              { title: 'Suite 1', data: [] },
-              { title: 'Suite 2', data: [] },
+              { title: '套件 1', data: [] },
+              { title: '套件 2', data: [] },
             ]
           "
           >重置套件</n-button
         >
       </n-space>
 
-      <n-text depth="2" style="display: block; margin-bottom: 8px">结果对比</n-text>
+      <n-text depth="2" style="display: block; margin-bottom: var(--app-space-2)">结果对比</n-text>
       <n-table>
         <thead>
           <tr>
@@ -70,7 +70,7 @@
           </tr>
         </tbody>
       </n-table>
-      <div style="margin-top: 12px">
+      <div style="margin-top: var(--app-space-3)">
         <n-space justify="center">
           <n-button secondary @click="copyAsMarkdown">复制为 Markdown 表格</n-button>
           <n-button secondary @click="copyAsBulletList">复制为项目符号列表</n-button>
@@ -92,8 +92,8 @@ import { computeAverage, computeVariance, arrayToMarkdownTable } from './benchma
 import DynamicValues from './dynamic-values.vue';
 
 const suites = useStorage('benchmark-builder:suites', [
-  { title: 'Suite 1', data: [5, 10] },
-  { title: 'Suite 2', data: [8, 12] },
+  { title: '套件 1', data: [5, 10] },
+  { title: '套件 2', data: [8, 12] },
 ]);
 
 const unit = useStorage('benchmark-builder:unit', '');

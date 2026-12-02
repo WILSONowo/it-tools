@@ -1,6 +1,15 @@
 <template>
-  <div style="width: 100%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-start">
-    <div style="flex: 1 1 360px; min-width: 300px; max-width: 520px">
+  <div
+    style="
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--app-space-4);
+      justify-content: center;
+      align-items: flex-start;
+    "
+  >
+    <div style="flex: 1 1 360px; min-width: min(300px, 100%); max-width: 520px">
       <n-card>
         <n-form label-placement="top">
           <n-form-item label="密钥" v-bind="secretValidationAttrs">
@@ -32,7 +41,7 @@
       </n-card>
     </div>
 
-    <div style="flex: 1 1 360px; min-width: 300px; max-width: 520px">
+    <div style="flex: 1 1 360px; min-width: min(300px, 100%); max-width: 520px">
       <n-card>
         <n-form label-placement="top">
           <n-form-item label="十六进制密钥">

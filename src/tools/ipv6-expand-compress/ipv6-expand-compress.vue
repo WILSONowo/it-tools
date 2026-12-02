@@ -6,7 +6,7 @@
           v-model:value="input"
           placeholder="2001:db8::1、::ffff:192.0.2.1 或 fe80::1%eth0"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
       <n-space justify="center">
@@ -16,14 +16,14 @@
         <n-button secondary :disabled="!output" @click="clear">清空</n-button>
       </n-space>
     </n-form>
-    <n-form-item label="结果" label-placement="top" style="margin: 16px 0 0">
+    <n-form-item label="结果" label-placement="top" style="margin: var(--app-space-4) 0 0">
       <n-input
         :value="output"
         type="textarea"
         readonly
         :autosize="{ minRows: 3 }"
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
       />
     </n-form-item>
   </n-card>

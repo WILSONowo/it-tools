@@ -1,7 +1,7 @@
 <template>
   <n-space vertical :size="16">
     <n-form label-placement="left" label-width="60" :show-feedback="false">
-      <n-grid y-gap="16" cols="2 700:4" x-gap="12" responsive="screen">
+      <n-grid y-gap="16" cols="2 700:4" x-gap="12">
         <n-gi>
           <n-form-item label="类型">
             <n-select v-model:value="type" :options="typeOptions" style="min-width: 140px" />
@@ -34,7 +34,7 @@
     <div>
       <n-text depth="2" style="display: block; margin-bottom: 6px">生成的 UUID</n-text>
       <n-input
-        style="text-align: left; font-family: 'Consolas', monospace; font-size: 15px"
+        style="text-align: left; font-family: var(--app-font-mono); font-size: var(--app-font-size-md)"
         :value="uuids"
         type="textarea"
         placeholder="生成的 UUID..."

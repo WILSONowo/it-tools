@@ -1,7 +1,7 @@
 <template>
   <div>
     <n-card title="BIP39 助记词">
-      <n-grid y-gap="16" cols="1 700:3" x-gap="12" responsive="screen">
+      <n-grid y-gap="16" cols="1 700:3" x-gap="12">
         <n-gi>
           <n-form label-placement="top">
             <n-form-item label="语言">
@@ -24,7 +24,11 @@
               :validation-status="entropyValidation.status"
             >
               <n-input-group>
-                <n-input v-model:value="entropy" placeholder="输入十六进制字符串..." style="font-family: monospace" />
+                <n-input
+                  v-model:value="entropy"
+                  placeholder="输入十六进制字符串..."
+                  style="font-family: var(--app-font-mono)"
+                />
                 <n-button @click="refreshEntropy">
                   <n-icon size="22">
                     <Refresh />
@@ -40,7 +44,7 @@
           </n-form>
         </n-gi>
       </n-grid>
-      <n-form label-placement="top" style="margin-top: 16px">
+      <n-form label-placement="top" style="margin-top: var(--app-space-4)">
         <n-form-item
           label="口令(助记词)"
           :feedback="mnemonicValidation.message"
@@ -49,7 +53,7 @@
           <n-input-group>
             <n-input
               v-model:value="passphrase"
-              style="text-align: center; flex: 1; font-family: monospace"
+              style="text-align: center; flex: 1; font-family: var(--app-font-mono)"
               placeholder="输入助记词..."
               autocomplete="off"
               autocorrect="off"

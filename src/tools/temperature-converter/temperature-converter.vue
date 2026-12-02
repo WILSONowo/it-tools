@@ -2,7 +2,13 @@
   <div>
     <n-input-group v-for="[key, { title, unit }] in Object.entries(units)" :key="key" mb-3 w-full>
       <n-input-group-label
-        style="width: 175px; flex: 0 0 175px; justify-content: flex-start; padding-left: 12px; white-space: nowrap"
+        style="
+          width: 175px;
+          flex: 0 0 175px;
+          justify-content: flex-start;
+          padding-left: var(--app-space-3);
+          white-space: nowrap;
+        "
       >
         {{ title }}
       </n-input-group-label>

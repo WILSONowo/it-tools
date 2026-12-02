@@ -2,7 +2,10 @@
   <n-card title="字符串大小写转换">
     <n-form label-width="150" label-placement="left" :show-feedback="false">
       <n-form-item label="输入字符串">
-        <n-input v-model:value="input" placeholder="输入要转换的字符串..." />
+        <n-space :size="8" align="center" style="width: 100%">
+          <n-input v-model:value="input" placeholder="输入要转换的字符串..." style="flex: 1" />
+          <example-button @fill="input = EXAMPLE_TEXT" />
+        </n-space>
       </n-form-item>
 
       <n-form-item label="驼峰 camelCase">
@@ -57,10 +60,13 @@ import {
   sentenceCase,
   snakeCase,
 } from 'change-case';
+import ExampleButton from '@/components/ExampleButton.vue';
 import InputCopyable from '../../components/InputCopyable.vue';
 import { caseConverterConfig } from './case-converter.service';
 
 const baseConfig = caseConverterConfig;
+
+const EXAMPLE_TEXT = 'user profile settings (已登录用户 OAuth2 Token v3)';
 
 const input = ref('lorem ipsum dolor sit amet');
 </script>

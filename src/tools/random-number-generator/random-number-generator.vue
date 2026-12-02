@@ -49,7 +49,7 @@
           v-if="separator === 'custom'"
           v-model:value="customSeparator"
           placeholder="自定义分隔符"
-          style="max-width: 160px; margin-left: 8px"
+          style="max-width: 160px; margin-left: var(--app-space-2)"
         />
       </n-form-item>
     </n-form>
@@ -60,11 +60,11 @@
       :autosize="{ minRows: 4, maxRows: 16 }"
       readonly
       placeholder="生成结果..."
-      style="font-family: monospace"
+      style="font-family: var(--app-font-mono)"
       spellcheck="false"
     />
 
-    <n-space justify="center" style="margin-top: 16px">
+    <n-space justify="center" style="margin-top: var(--app-space-4)">
       <n-button type="primary" secondary @click="generate">生成</n-button>
       <n-button secondary :disabled="!output" @click="copy">复制结果</n-button>
       <n-button secondary :disabled="!output" @click="download">下载到文件</n-button>

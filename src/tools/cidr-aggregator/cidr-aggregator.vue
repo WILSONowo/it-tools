@@ -8,27 +8,27 @@
           :autosize="{ minRows: 6 }"
           placeholder="192.168.1.0/24&#10;192.168.2.0/24&#10;192.168.1.55&#10;10.0.0.0/8"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-form>
-    <n-space justify="center" style="margin: 16px 0 0">
+    <n-space justify="center" style="margin: var(--app-space-4) 0 0">
       <n-button type="primary" @click="aggregate">聚合</n-button>
     </n-space>
 
-    <n-text depth="2" style="display: block; margin-top: 16px">聚合结果</n-text>
-    <div style="margin-top: 8px">
+    <n-text depth="2" style="display: block; margin-top: var(--app-space-4)">聚合结果</n-text>
+    <div style="margin-top: var(--app-space-2)">
       <n-input
         :value="output"
         type="textarea"
         :autosize="{ minRows: 4 }"
         readonly
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
         placeholder="聚合后的 CIDR 块将显示在这里"
       />
     </div>
-    <n-space v-if="output" justify="center" style="margin-top: 12px">
+    <n-space v-if="output" justify="center" style="margin-top: var(--app-space-3)">
       <n-tag :bordered="false" type="success">{{ outputCount }} 块 / 原始 {{ originalCount }} 项</n-tag>
       <n-button secondary @click="copy">复制</n-button>
     </n-space>

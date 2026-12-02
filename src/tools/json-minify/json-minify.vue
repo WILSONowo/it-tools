@@ -8,16 +8,17 @@
           :autosize="{ minRows: 6 }"
           placeholder="在此粘贴原始 JSON..."
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-form>
 
-    <n-alert v-if="lossyWarning" type="warning" :show-icon="false" style="margin-top: 8px">
+    <n-alert v-if="lossyWarning" type="warning" :show-icon="false" style="margin-top: var(--app-space-2)">
       {{ lossyWarning }}
     </n-alert>
 
-    <n-space justify="center" style="margin: 12px 0 16px">
+    <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
+      <example-button @fill="input = EXAMPLE_JSON" />
       <n-button secondary type="primary" @click="minify">压缩</n-button>
       <n-button secondary :disabled="!output" @click="copy">复制结果</n-button>
       <n-button secondary :disabled="!output" @click="clear">清空</n-button>
@@ -31,7 +32,7 @@
         :autosize="{ minRows: 6 }"
         placeholder="结果将显示在这里"
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
       />
     </n-form-item>
   </n-card>
@@ -41,7 +42,15 @@
 import { computed, ref } from 'vue';
 import { useCopy } from '@/composable/copy';
 import JSON5 from 'json5';
+import ExampleButton from '@/components/ExampleButton.vue';
 import { getLossyJsonWarning } from '../json-viewer/json.models';
+
+const EXAMPLE_JSON = `{
+  "name": "在线工具箱",
+  "tools": 108,
+  "tags": ["json", "base64", "regex"],
+  "meta": { "local": true, "free": true }
+}`;
 
 const input = ref('{\n\t"hello": [\n\t\t"world"\n\t]\n}');
 const output = ref('');

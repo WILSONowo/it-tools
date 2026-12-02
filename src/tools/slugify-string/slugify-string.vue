@@ -19,12 +19,13 @@
           :autosize="{ minRows: 3 }"
           placeholder="生成的 Slug 将显示在这里(如: my-file-path)"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-form>
 
-    <n-space justify="center" style="margin-top: 4px">
+    <n-space justify="center" style="margin-top: var(--app-space-1)">
+      <example-button @fill="input = EXAMPLE_TEXT" />
       <n-button secondary :disabled="slug.length === 0" @click="copy">复制 Slug</n-button>
     </n-space>
   </div>
@@ -35,6 +36,9 @@ import { computed, ref } from 'vue';
 import slugify from '@sindresorhus/slugify';
 import { withDefaultOnError } from '@/utils/defaults';
 import { useCopy } from '@/composable/copy';
+import ExampleButton from '@/components/ExampleButton.vue';
+
+const EXAMPLE_TEXT = 'How to Use IT-Tools (2026 版) · 快速上手';
 
 const input = ref('');
 const slug = computed(() => withDefaultOnError(() => slugify(input.value), ''));

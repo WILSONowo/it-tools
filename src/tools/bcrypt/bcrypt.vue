@@ -11,10 +11,15 @@
           spellcheck="false"
         />
       </n-form-item>
-      <n-alert v-if="inputTruncated" type="warning" :show-icon="false" style="margin-top: 8px">
+      <n-alert v-if="inputTruncated" type="warning" :show-icon="false" style="margin-top: var(--app-space-2)">
         输入超过 72 字节(UTF-8),bcrypt 只会使用前 72 个字节,超出部分不影响哈希结果。
       </n-alert>
-      <n-form-item label="成本因子 (cost)" label-placement="left" label-width="120" style="margin-top: 16px">
+      <n-form-item
+        label="成本因子 (cost)"
+        label-placement="left"
+        label-width="120"
+        style="margin-top: var(--app-space-4)"
+      >
         <n-input-number
           v-model:value="cost"
           placeholder="成本因子..."
@@ -22,12 +27,17 @@
           :min="BCRYPT_MIN_COST"
           style="width: 200px"
         />
-        <n-text depth="3" style="margin-left: 12px">计算量为 2^cost,每加 1 耗时翻倍</n-text>
+        <n-text depth="3" style="margin-left: var(--app-space-3)">计算量为 2^cost,每加 1 耗时翻倍</n-text>
       </n-form-item>
-      <n-alert v-if="normalizeCost(cost) > 15" type="warning" :show-icon="false" style="margin-bottom: 8px">
+      <n-alert
+        v-if="normalizeCost(cost) > 15"
+        type="warning"
+        :show-icon="false"
+        style="margin-bottom: var(--app-space-2)"
+      >
         成本因子较大,在浏览器中计算可能需要数秒到数小时。
       </n-alert>
-      <n-form-item label="哈希结果" label-placement="top" style="margin-top: 16px">
+      <n-form-item label="哈希结果" label-placement="top" style="margin-top: var(--app-space-4)">
         <n-input
           :value="hashed"
           :loading="hashing"
@@ -35,11 +45,11 @@
           readonly
           type="textarea"
           :autosize="{ minRows: 2 }"
-          style="font-family: 'Consolas', monospace; font-size: 14px"
+          style="font-family: var(--app-font-mono); font-size: var(--app-font-size-base)"
         />
       </n-form-item>
     </n-form>
-    <n-space justify="center" style="margin-top: 16px">
+    <n-space justify="center" style="margin-top: var(--app-space-4)">
       <n-button secondary :disabled="!hashed" @click="copy"> 复制哈希 </n-button>
     </n-space>
   </n-card>
@@ -56,7 +66,7 @@
           spellcheck="false"
         />
       </n-form-item>
-      <n-form-item label="哈希" label-placement="top" style="margin-top: 16px">
+      <n-form-item label="哈希" label-placement="top" style="margin-top: var(--app-space-4)">
         <n-input
           v-model:value="compareHash"
           placeholder="用于比对的哈希..."
@@ -66,7 +76,7 @@
           spellcheck="false"
         />
       </n-form-item>
-      <n-form-item label="是否匹配" label-placement="top" style="margin-top: 16px" :show-feedback="false">
+      <n-form-item label="是否匹配" label-placement="top" style="margin-top: var(--app-space-4)" :show-feedback="false">
         <n-tag v-if="comparing" :bordered="false" round>计算中...</n-tag>
         <n-tag v-else-if="compareMatch" :bordered="false" type="success" round>是</n-tag>
         <n-tag v-else :bordered="false" type="error" round>否</n-tag>

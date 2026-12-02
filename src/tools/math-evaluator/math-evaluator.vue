@@ -18,7 +18,7 @@
         </n-form-item>
       </n-form>
 
-      <n-space justify="center" style="margin: 12px 0 16px">
+      <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
         <n-button secondary :disabled="!expression" @click="clearAll">清空</n-button>
       </n-space>
 
@@ -30,11 +30,11 @@
           :autosize="{ minRows: 3 }"
           placeholder="结果将显示在这里"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
 
-      <n-space justify="center" style="margin-top: 12px">
+      <n-space justify="center" style="margin-top: var(--app-space-3)">
         <n-button secondary :disabled="result === ''" @click="copy">复制结果</n-button>
       </n-space>
     </n-card>

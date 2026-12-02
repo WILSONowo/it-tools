@@ -1,6 +1,6 @@
 <template>
   <n-card>
-    <n-alert type="info" :show-icon="false" style="margin-bottom: 16px">
+    <n-alert type="info" :show-icon="false" style="margin-bottom: var(--app-space-4)">
       图片在浏览器本地压缩,不会上传到任何服务器。支持 JPG / PNG / GIF / BMP / WebP,可批量。
     </n-alert>
 
@@ -15,14 +15,14 @@
       <n-upload-dragger style="padding: 30px 0">
         <n-icon size="46" :depth="3" :component="UploadIcon" />
         <n-p style="margin: 10px 0 0">将文件拖入此处或者点击按钮选择图片</n-p>
-        <n-text depth="3" style="font-size: 12px">无需上传文件,100% 安全,支持多个文件</n-text>
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">无需上传文件,100% 安全,支持多个文件</n-text>
       </n-upload-dragger>
     </n-upload>
 
     <!-- 已选文件列表 -->
     <template v-if="queue.length > 0">
       <n-text depth="2" style="display: block; margin: 14px 0 6px">已添加 {{ queue.length }} 个文件</n-text>
-      <n-space :size="8" wrap style="margin-bottom: 12px">
+      <n-space :size="8" wrap style="margin-bottom: var(--app-space-3)">
         <n-tag v-for="(f, i) in queue" :key="f.name + i" closable :bordered="false" @close="queue.splice(i, 1)">
           {{ f.name }}({{ formatBytes(f.size) }})
         </n-tag>
@@ -30,13 +30,13 @@
     </template>
 
     <!-- 参数 -->
-    <n-grid cols="1 700:3" x-gap="20" y-gap="16" responsive="screen" style="margin-top: 16px">
+    <n-grid cols="1 700:3" x-gap="20" y-gap="16" style="margin-top: var(--app-space-4)">
       <n-gi>
         <n-form-item label="压缩质量" label-placement="top" style="margin: 0">
           <div style="width: 100%">
             <n-slider v-model:value="quality" :min="1" :max="100" :step="1" />
             <div style="text-align: right">
-              <n-text depth="3" style="font-size: 12px">质量 {{ quality }}%(用于 WebP 输出)</n-text>
+              <n-text depth="3" style="font-size: var(--app-font-size-xs)">{{ qualityHint }}</n-text>
             </div>
           </div>
         </n-form-item>
@@ -62,7 +62,11 @@
       </n-gi>
     </n-grid>
 
-    <n-space v-if="sizePreset === 'custom'" align="center" style="margin-top: 4px">
+    <n-text depth="3" style="display: block; margin-top: 10px; font-size: var(--app-font-size-xs)">
+      非 PNG 图片(JPEG/GIF 等)会统一输出为 WebP,体积通常更小;PNG 按上面的「PNG 处理方式」处理。
+    </n-text>
+
+    <n-space v-if="sizePreset === 'custom'" align="center" style="margin-top: var(--app-space-1)">
       <n-radio-group v-model:value="keepRatio">
         <n-radio-button :value="true">保持纵横比</n-radio-button>
         <n-radio-button :value="false">缩放拉伸</n-radio-button>
@@ -72,11 +76,11 @@
     <n-text
       v-if="sizePreset !== 'raw' && sizePreset !== 'custom'"
       depth="3"
-      style="display: block; margin-top: 8px; font-size: 12px"
+      style="display: block; margin-top: var(--app-space-2); font-size: var(--app-font-size-xs)"
     >
       证件照尺寸会按目标比例居中裁剪后缩放,不会拉伸变形。
     </n-text>
-    <n-text depth="3" style="display: block; margin-top: 4px; font-size: 12px">
+    <n-text depth="3" style="display: block; margin-top: var(--app-space-1); font-size: var(--app-font-size-xs)">
       注意:浏览器重新编码图片时不会保留 EXIF 等元数据(拍摄信息、GPS 定位等)。
     </n-text>
 
@@ -137,8 +141,9 @@
           class="compare-before"
           :style="{ clipPath: `inset(0 ${100 - comparePos}% 0 0)` }"
         />
-        <input v-model="comparePos" type="range" min="0" max="100" class="compare-slider" />
+        <input v-model="comparePos" type="range" min="0" max="100" class="compare-slider" aria-label="对比滑块" />
         <div class="compare-line" :style="{ left: comparePos + '%' }" />
+        <div class="compare-handle" :style="{ left: comparePos + '%' }" aria-hidden="true">⇔</div>
         <div class="compare-tag compare-tag-before">压缩前 {{ formatBytes(compareRow.before) }}</div>
         <div class="compare-tag compare-tag-after">压缩后 {{ formatBytes(compareRow.after) }}</div>
       </div>
@@ -195,6 +200,20 @@ let runId = 0;
 const compareShow = ref(false);
 const compareRow = ref<ResultRow | null>(null);
 const comparePos = ref(50);
+
+/**
+ * 质量参数只影响"有损编码"路径:PNG 在 无损/256 色 模式下走 UPNG,不使用它。
+ * 之前固定写"用于 WebP 输出",默认 PNG 无损时看起来像坏掉的滑块。
+ */
+const qualityHint = computed(() => {
+  if (pngMode.value === 'webp') {
+    return `质量 ${quality.value}% · PNG 将转为 WebP,使用此参数`;
+  }
+  if (pngMode.value === 'quant256') {
+    return `质量 ${quality.value}% · 仅对非 PNG 图片生效(PNG 走 256 色量化)`;
+  }
+  return `质量 ${quality.value}% · 仅对非 PNG 图片生效(PNG 为无损优化,不使用此参数)`;
+});
 
 const sizeOptions = [
   { label: '原始尺寸', value: 'raw' },
@@ -436,6 +455,28 @@ onBeforeUnmount(() => {
   background: #fff;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
   z-index: 2;
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+/* 原生 range 是透明的(只负责交互),没有这个手柄用户不知道可以拖 */
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  font-size: var(--app-font-size-lg);
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  user-select: none;
 }
 .compare-tag {
   position: absolute;
@@ -445,7 +486,7 @@ onBeforeUnmount(() => {
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: var(--app-font-size-xs);
   pointer-events: none;
 }
 .compare-tag-before {

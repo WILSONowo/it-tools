@@ -8,7 +8,7 @@
       <n-upload-dragger style="padding: 40px 0">
         <n-icon size="48" :depth="3" :component="MovieIcon" />
         <n-p style="margin: 10px 0 0">点击选择,或将视频拖拽到此处</n-p>
-        <n-text depth="3" style="font-size: 12px">支持 MP4 / WEBM / MKV / MOV / AVI / FLV 等</n-text>
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">支持 MP4 / WEBM / MKV / MOV / AVI / FLV 等</n-text>
       </n-upload-dragger>
     </n-upload>
 
@@ -38,8 +38,8 @@
           @update:value="onRangeUpdate"
         />
       </div>
-      <n-space align="center" justify="space-between" :wrap="true" :size="8" style="margin-top: 4px">
-        <n-text depth="3" style="font-size: 12px">
+      <n-space align="center" justify="space-between" :wrap="true" :size="8" style="margin-top: var(--app-space-1)">
+        <n-text depth="3" style="font-size: var(--app-font-size-xs)">
           选区:{{ fmtSec(range[0]) }} ~ {{ fmtSec(range[1]) }} · 时长 {{ fmtSec(range[1] - range[0]) }}
         </n-text>
         <n-space :size="8">
@@ -53,7 +53,7 @@
         选区时长 {{ fmtSec(range[1] - range[0]) }},转换可能较慢且 GIF 体积较大,建议截取 15 秒以内的片段。
       </n-alert>
 
-      <n-grid cols="1 700:4" x-gap="12" y-gap="8" responsive="screen" style="margin-top: 16px">
+      <n-grid cols="1 700:4" x-gap="12" y-gap="8" style="margin-top: var(--app-space-4)">
         <n-gi>
           <n-form-item label="帧率 (FPS)" label-placement="top" style="margin: 0">
             <n-select v-model:value="fps" :options="fpsOptions" />
@@ -84,7 +84,7 @@
         </n-gi>
       </n-grid>
 
-      <n-space justify="center" style="margin: 16px 0">
+      <n-space justify="center" style="margin: var(--app-space-4) 0">
         <n-button type="primary" :loading="processing" :disabled="!duration" @click="start">开始转换</n-button>
         <n-button v-if="processing" secondary type="warning" @click="job.cancel">取消</n-button>
         <n-button secondary @click="job.reset">清空</n-button>
@@ -99,7 +99,7 @@
       />
 
       <template v-if="output">
-        <n-h3 style="margin: 16px 0 8px">转换结果({{ output.name }},{{ formatBytes(output.size) }})</n-h3>
+        <n-h3 style="margin: var(--app-space-4) 0 8px">转换结果({{ output.name }},{{ formatBytes(output.size) }})</n-h3>
         <div style="text-align: center">
           <img
             :src="output.url"
@@ -107,7 +107,7 @@
             style="max-width: 100%; max-height: 360px; border: 1px solid rgba(128, 128, 128, 0.3)"
           />
         </div>
-        <n-space justify="center" style="margin-top: 12px">
+        <n-space justify="center" style="margin-top: var(--app-space-3)">
           <n-button type="primary" secondary @click="job.download">下载</n-button>
           <n-button secondary @click="job.clearOutput">删除</n-button>
         </n-space>

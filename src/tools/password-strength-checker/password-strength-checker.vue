@@ -24,7 +24,7 @@
         />
         <n-tag :type="scoreLabel.type" size="large">{{ scoreLabel.label }}</n-tag>
 
-        <n-grid y-gap="16" cols="1 600:3" x-gap="12" responsive="screen" style="margin-top: 16px">
+        <n-grid y-gap="16" cols="1 600:3" x-gap="12" style="margin-top: var(--app-space-4)">
           <n-gi>
             <n-statistic label="长度" :value="password.length" />
           </n-gi>
@@ -35,10 +35,10 @@
             <n-statistic label="破解所需时间" :value="timeToCrack" />
           </n-gi>
         </n-grid>
-        <n-alert v-if="detectedPatterns" type="warning" :show-icon="false" style="margin-top: 12px">
+        <n-alert v-if="detectedPatterns" type="warning" :show-icon="false" style="margin-top: var(--app-space-3)">
           检测到可预测的模式:{{ detectedPatterns }}。攻击者会优先尝试这类组合,熵已按此扣减。
         </n-alert>
-        <n-text depth="3" style="display: block; margin-top: 8px; font-size: 12px">
+        <n-text depth="3" style="display: block; margin-top: var(--app-space-2); font-size: var(--app-font-size-xs)">
           破解时间按离线攻击每秒 100 亿次猜测估算,仅供参考。
         </n-text>
       </div>
@@ -46,7 +46,7 @@
 
     <n-card title="密码生成器">
       <n-form label-placement="left" label-width="180" :show-feedback="false">
-        <n-grid cols="2 800:3" x-gap="12" y-gap="0" responsive="screen">
+        <n-grid cols="2 800:3" x-gap="12" y-gap="0">
           <n-gi>
             <n-form-item label="长度">
               <n-input-number v-model:value="genLength" :min="4" :max="64" style="width: 100%" />
@@ -80,21 +80,25 @@
         </n-grid>
       </n-form>
 
-      <n-form-item label="生成结果" label-placement="top" style="margin-top: 8px">
+      <n-form-item label="生成结果" label-placement="top" style="margin-top: var(--app-space-2)">
         <n-input
           :value="generated"
           type="textarea"
           :autosize="{ minRows: 3 }"
           readonly
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
       <n-space justify="center">
         <n-button type="primary" @click="regenerate">生成</n-button>
         <n-button secondary :disabled="!generated" @click="copyGenerated">复制</n-button>
       </n-space>
-      <n-text v-if="generationWarning" depth="3" style="display: block; text-align: center; margin-top: 8px">
+      <n-text
+        v-if="generationWarning"
+        depth="3"
+        style="display: block; text-align: center; margin-top: var(--app-space-2)"
+      >
         {{ generationWarning }}
       </n-text>
     </n-card>

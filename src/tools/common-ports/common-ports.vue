@@ -4,44 +4,60 @@
       style="
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: var(--app-space-3);
         flex-wrap: wrap;
         justify-content: space-between;
-        margin-bottom: 12px;
+        margin-bottom: var(--app-space-3);
       "
     >
       <n-input v-model:value="search" placeholder="搜索端口 / 服务 / 协议..." clearable style="max-width: 340px" />
-      <n-tag :bordered="false" size="small">{{ filtered.length }} 条记录</n-tag>
+      <n-space align="center" :size="8">
+        <n-tag :bordered="false" size="small">{{ filtered.length }} 条记录</n-tag>
+        <n-button size="tiny" secondary :disabled="filtered.length === 0" @click="copyAll">复制全部</n-button>
+      </n-space>
     </div>
-    <n-table size="small">
-      <thead>
-        <tr>
-          <th>端口</th>
-          <th>协议</th>
-          <th>服务</th>
-          <th>描述</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in filtered" :key="`${item.port}-${item.protocol}`">
-          <td style="font-family: monospace">{{ item.port }}</td>
-          <td>
-            <n-tag :bordered="false" size="small" :type="item.protocol === 'TCP' ? 'primary' : 'warning'">{{
-              item.protocol
-            }}</n-tag>
-          </td>
-          <td style="font-weight: 600">{{ item.service }}</td>
-          <td style="opacity: 0.8">{{ item.description }}</td>
-        </tr>
-      </tbody>
-    </n-table>
+
+    <n-empty v-if="filtered.length === 0" description="没有匹配的端口,试试 443 / redis / mysql" style="margin: 32px 0">
+      <template #extra>
+        <n-button size="small" secondary @click="search = ''">清空搜索</n-button>
+      </template>
+    </n-empty>
+
+    <div v-else class="ports-table-scroll">
+      <n-table size="small">
+        <thead>
+          <tr>
+            <th>端口</th>
+            <th>协议</th>
+            <th>服务</th>
+            <th>描述</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in filtered" :key="`${item.port}-${item.protocol}`">
+            <td class="port-cell">{{ item.port }}</td>
+            <td>
+              <n-tag :bordered="false" size="small" :type="item.protocol === 'TCP' ? 'primary' : 'warning'">{{
+                item.protocol
+              }}</n-tag>
+            </td>
+            <td style="font-weight: 600">{{ item.service }}</td>
+            <td style="opacity: 0.8">{{ item.description }}</td>
+          </tr>
+        </tbody>
+      </n-table>
+    </div>
   </n-card>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useMessage } from 'naive-ui';
+import { COPY_FAILED_TEXT } from '@/composable/copy';
+import { copyToClipboard } from '@/utils/clipboard';
 
 const search = ref('');
+const message = useMessage();
 
 const PORTS = [
   { port: 20, protocol: 'TCP', service: 'FTP Data', description: '文件传输协议数据通道' },
@@ -118,4 +134,38 @@ const filtered = computed(() => {
       p.protocol.toLowerCase().includes(query),
   );
 });
+
+/** 复制为 TSV,可直接贴进表格软件 */
+async function copyAll() {
+  const rows = filtered.value.map(({ port, protocol, service, description }) =>
+    [port, protocol, service, description].join('\t'),
+  );
+  const text = ['端口\t协议\t服务\t描述', ...rows].join('\n');
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    message.success(`已复制 ${rows.length} 条端口记录`);
+  } else {
+    message.error(COPY_FAILED_TEXT);
+  }
+}
 </script>
+
+<style lang="less" scoped>
+/* 4 列表格在窄屏会超宽,让它自己横向滚动;表头固定便于长列表阅读 */
+.ports-table-scroll {
+  max-height: 65vh;
+  overflow: auto;
+
+  :deep(thead th) {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--n-th-color, #353535);
+  }
+}
+
+.port-cell {
+  font-family: var(--app-font-mono);
+  white-space: nowrap;
+}
+</style>

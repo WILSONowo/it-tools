@@ -1,6 +1,6 @@
 <template>
   <n-card title="JSON 键名重命名">
-    <n-grid y-gap="16" cols="1 800:2" x-gap="20" responsive="screen">
+    <n-grid y-gap="16" cols="1 800:2" x-gap="20">
       <n-gi>
         <n-form label-placement="top">
           <n-form-item label="JSON 输入">
@@ -10,7 +10,7 @@
               :autosize="{ minRows: 10 }"
               placeholder='{"user_name": 1, "user_email": "a@b.c"}'
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
 
@@ -21,7 +21,7 @@
               :autosize="{ minRows: 4 }"
               placeholder="user_name => username"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
 
@@ -45,15 +45,15 @@
               readonly
               :autosize="{ minRows: 10 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-top: 12px">
+        <n-space justify="center" style="margin-top: var(--app-space-3)">
           <n-button secondary @click="copy">复制输出</n-button>
           <n-button secondary :disabled="!output" @click="clearAll">清空</n-button>
         </n-space>
-        <n-alert v-if="changes" type="info" :show-icon="false" style="margin-top: 12px">
+        <n-alert v-if="changes" type="info" :show-icon="false" style="margin-top: var(--app-space-3)">
           {{ lastAction === 'override' ? `已替换 ${changes} 个值。` : `已重命名 ${changes} 个键。` }}
         </n-alert>
       </n-gi>

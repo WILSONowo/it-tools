@@ -11,33 +11,33 @@
           :autosize="{ minRows: 6 }"
           placeholder="name,age,country&#10;Alice,25,CN&#10;Bob,30,US"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
-      <n-grid cols="2 600:4" x-gap="12" responsive="screen">
+      <n-grid cols="2 600:4" x-gap="12">
         <n-gi>
-          <n-form-item label="分隔符" style="margin-bottom: 8px">
+          <n-form-item label="分隔符" style="margin-bottom: var(--app-space-2)">
             <n-select v-model:value="delimiter" :options="delimOptions" />
           </n-form-item>
         </n-gi>
         <n-gi>
-          <n-form-item label="首行为表头" style="margin-bottom: 8px">
+          <n-form-item label="首行为表头" style="margin-bottom: var(--app-space-2)">
             <n-switch v-model:value="firstRowHeader" />
           </n-form-item>
         </n-gi>
         <n-gi>
-          <n-form-item label="边框样式" style="margin-bottom: 8px">
+          <n-form-item label="边框样式" style="margin-bottom: var(--app-space-2)">
             <n-select v-model:value="bordered" :options="borderedOptions" />
           </n-form-item>
         </n-gi>
         <n-gi>
-          <n-form-item label="对齐" style="margin-bottom: 8px">
+          <n-form-item label="对齐" style="margin-bottom: var(--app-space-2)">
             <n-select v-model:value="align" :options="alignOptions" />
           </n-form-item>
         </n-gi>
       </n-grid>
     </n-form>
-    <n-space justify="center" style="margin: 8px 0 14px">
+    <n-space justify="center" style="margin: var(--app-space-2) 0 14px">
       <n-button type="primary" @click="convert">生成表格</n-button>
       <n-button secondary @click="copy">复制代码</n-button>
     </n-space>
@@ -48,7 +48,7 @@
         readonly
         :autosize="{ minRows: 8 }"
         spellcheck="false"
-        style="font-family: monospace"
+        style="font-family: var(--app-font-mono)"
       />
     </n-form-item>
     <n-divider>预览</n-divider>

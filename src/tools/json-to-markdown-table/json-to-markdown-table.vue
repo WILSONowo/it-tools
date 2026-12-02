@@ -10,7 +10,7 @@
               :autosize="{ minRows: 8 }"
               placeholder='[{"name":"it-tools","category":"dev"},{"name":"other","category":"misc"}]'
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
 
@@ -25,7 +25,7 @@
             readonly
             :autosize="{ minRows: 8 }"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -39,11 +39,11 @@
               :autosize="{ minRows: 8 }"
               placeholder="| name | category |\n| --- | --- |\n| it-tools | dev |"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
 
-          <n-space justify="center" style="margin-bottom: 12px">
+          <n-space justify="center" style="margin-bottom: var(--app-space-3)">
             <n-button type="primary" secondary @click="copyJson">复制 JSON</n-button>
           </n-space>
         </n-form>
@@ -54,7 +54,7 @@
             readonly
             :autosize="{ minRows: 8 }"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>

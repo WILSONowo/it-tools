@@ -1,6 +1,6 @@
 <template>
   <n-card title="日期计算器">
-    <n-grid cols="1 800:2" x-gap="20" y-gap="20" responsive="screen">
+    <n-grid cols="1 800:2" x-gap="20" y-gap="20">
       <n-gi>
         <n-card title="两个日期相差">
           <n-form label-placement="top">
@@ -11,10 +11,18 @@
               <n-date-picker v-model:value="endTs" type="datetime" style="width: 100%" />
             </n-form-item>
           </n-form>
-          <n-space justify="center" style="margin: 12px 0">
+          <n-space justify="center" style="margin: var(--app-space-3) 0">
             <n-button type="primary" @click="applyDiff">计算相差</n-button>
           </n-space>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px">
+          <div
+            style="
+              display: flex;
+              gap: var(--app-space-2);
+              flex-wrap: wrap;
+              justify-content: center;
+              margin-top: var(--app-space-4);
+            "
+          >
             <n-card v-if="diffDone" :bordered="false" embedded style="flex: 1 1 200px; text-align: center">
               <n-statistic label="相差" :value="diffText" />
             </n-card>
@@ -36,7 +44,7 @@
               <n-date-picker v-model:value="baseTs" type="datetime" style="width: 100%" />
             </n-form-item>
             <n-form-item label="加/减">
-              <n-grid y-gap="16" cols="1 400:3" x-gap="12" responsive="screen" style="width: 100%">
+              <n-grid y-gap="16" cols="1 400:3" x-gap="12" style="width: 100%">
                 <n-gi span="2">
                   <n-input-number v-model:value="addAmount" :min="-100000" :max="100000" style="width: 100%" />
                 </n-gi>
@@ -45,7 +53,7 @@
                 </n-gi>
               </n-grid>
             </n-form-item>
-            <n-space justify="center" style="margin: 12px 0">
+            <n-space justify="center" style="margin: var(--app-space-3) 0">
               <n-button type="primary" @click="applyAdd">计算</n-button>
             </n-space>
           </n-form>

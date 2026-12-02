@@ -197,14 +197,14 @@ const cronValidation = useValidation({
 <style lang="less" scoped>
 .cron {
   font-size: 30px;
-  font-family: monospace;
+  font-family: var(--app-font-mono);
 }
 
 .cron-string {
   text-align: center;
   font-size: 22px;
   opacity: 0.8;
-  margin: 16px 0;
+  margin: var(--app-space-4) 0;
 }
 
 .cron-options {

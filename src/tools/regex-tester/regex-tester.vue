@@ -7,7 +7,7 @@
             v-model:value="pattern"
             placeholder="例如 (\d{4})-(\d{2})-(\d{2})"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
         <n-form-item label="标志(Flags):" label-placement="top">
@@ -31,7 +31,7 @@
             v-model:value="replacement"
             placeholder="可选:替换字符串,例如 YYYY-$2-$1 或 $1/$2"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-form>
@@ -45,53 +45,67 @@
       <n-alert type="warning" :show-icon="false">{{ runError }}</n-alert>
     </n-card>
 
-    <n-grid v-else cols="1 800:2" x-gap="20" y-gap="20" responsive="screen">
-      <n-gi>
-        <n-card title="匹配项">
-          <n-space vertical>
-            <n-statistic v-if="matchCount === 0" label="无匹配" :value="0" />
-            <template v-else>
-              <n-statistic :label="`${matchCount} 个匹配`" :value="''" />
-              <div
-                v-for="(m, index) in matches"
-                :key="index"
-                style="
-                  font-family: monospace;
-                  white-space: pre-wrap;
-                  background: rgba(128, 128, 128, 0.08);
-                  border-radius: 4px;
-                  padding: 6px 8px;
-                "
-              >
-                <b>#{{ index + 1 }}</b> {{ m.match }}
-                <div v-if="m.groups" style="opacity: 0.75; margin-top: 4px">
-                  <div v-for="(value, key) in m.groups" :key="key">
-                    <n-tag size="small" :bordered="false" type="info" style="margin-right: 6px">{{ key }}</n-tag
-                    >{{ value }}
+    <template v-else>
+      <n-card title="测试文本中的命中位置" size="small" style="margin-bottom: var(--app-space-4)">
+        <div class="hit-text">
+          <template v-for="(part, index) in highlighted" :key="index">
+            <mark v-if="part.match" class="hit">{{ part.text }}</mark>
+            <span v-else>{{ part.text }}</span>
+          </template>
+        </div>
+        <n-text v-if="matchCount === 0" depth="3" style="font-size: var(--app-font-size-xs)"
+          >当前 pattern 在测试文本中没有命中</n-text
+        >
+      </n-card>
+
+      <n-grid cols="1 800:2" x-gap="20" y-gap="20">
+        <n-gi>
+          <n-card title="匹配项">
+            <n-space vertical>
+              <n-statistic v-if="matchCount === 0" label="无匹配" :value="0" />
+              <template v-else>
+                <n-statistic :label="`${matchCount} 个匹配`" :value="''" />
+                <div
+                  v-for="(m, index) in matches"
+                  :key="index"
+                  style="
+                    font-family: var(--app-font-mono);
+                    white-space: pre-wrap;
+                    background: rgba(128, 128, 128, 0.08);
+                    border-radius: 4px;
+                    padding: 6px 8px;
+                  "
+                >
+                  <b>#{{ index + 1 }}</b> {{ m.match }}
+                  <div v-if="m.groups" style="opacity: 0.75; margin-top: var(--app-space-1)">
+                    <div v-for="(value, key) in m.groups" :key="key">
+                      <n-tag size="small" :bordered="false" type="info" style="margin-right: 6px">{{ key }}</n-tag
+                      >{{ value }}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </template>
-          </n-space>
-        </n-card>
-      </n-gi>
+              </template>
+            </n-space>
+          </n-card>
+        </n-gi>
 
-      <n-gi>
-        <n-card title="替换结果">
-          <n-input
-            :value="replaced"
-            type="textarea"
-            readonly
-            :autosize="{ minRows: 5 }"
-            placeholder="替换结果将显示在此处..."
-            spellcheck="false"
-          />
-          <n-space justify="center" style="margin-top: 12px">
-            <n-button secondary @click="copyReplaced">复制结果</n-button>
-          </n-space>
-        </n-card>
-      </n-gi>
-    </n-grid>
+        <n-gi>
+          <n-card title="替换结果">
+            <n-input
+              :value="replaced"
+              type="textarea"
+              readonly
+              :autosize="{ minRows: 5 }"
+              placeholder="替换结果将显示在此处..."
+              spellcheck="false"
+            />
+            <n-space justify="center" style="margin-top: var(--app-space-3)">
+              <n-button secondary @click="copyReplaced">复制结果</n-button>
+            </n-space>
+          </n-card>
+        </n-gi>
+      </n-grid>
+    </template>
   </div>
 </template>
 
@@ -148,6 +162,35 @@ const replaced = ref('');
 const runError = ref('');
 const matchCount = computed(() => matches.value.length);
 
+/**
+ * 把测试文本按命中位置切段,用于高亮显示。
+ * 跳过零宽匹配(index 相同、长度为 0),避免死循环与错位。
+ */
+const highlighted = computed(() => {
+  const text = testString.value;
+  const parts: { text: string; match: boolean }[] = [];
+
+  if (matches.value.length === 0) {
+    return [{ text, match: false }];
+  }
+
+  let cursor = 0;
+  for (const match of matches.value) {
+    if (match.match.length === 0 || match.index < cursor) continue;
+    if (match.index > cursor) {
+      parts.push({ text: text.slice(cursor, match.index), match: false });
+    }
+    parts.push({ text: text.slice(match.index, match.index + match.match.length), match: true });
+    cursor = match.index + match.match.length;
+  }
+
+  if (cursor < text.length) {
+    parts.push({ text: text.slice(cursor), match: false });
+  }
+
+  return parts;
+});
+
 const runner = createRegexRunner();
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -190,3 +233,26 @@ onBeforeUnmount(() => {
 
 const { copy: copyReplaced } = useCopy({ source: replaced, text: '替换后的文本已复制到剪贴板' });
 </script>
+
+<style scoped lang="less">
+.hit-text {
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-sm);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow: auto;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: 10px 12px;
+}
+
+.hit {
+  background: rgba(30, 165, 76, 0.28);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+</style>

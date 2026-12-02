@@ -31,7 +31,7 @@
       :autosize="{ minRows: 6 }"
       readonly
       spellcheck="false"
-      style="font-family: monospace"
+      style="font-family: var(--app-font-mono)"
     />
     <n-space justify="center" style="margin-top: 14px">
       <n-button type="primary" secondary @click="generate">生成</n-button>

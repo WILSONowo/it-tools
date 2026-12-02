@@ -3,8 +3,11 @@
     <template #suffix>
       <n-tooltip trigger="hover">
         <template #trigger>
-          <n-button quaternary circle @click="onCopyClicked">
-            <n-icon :component="ContentCopyFilled" />
+          <n-button circle quaternary :aria-label="tooltipText" @click="onCopyClicked">
+            <n-icon
+              :component="statusIcon"
+              :class="{ 'copy-ok': status === 'copied', 'copy-failed': status === 'failed' }"
+            />
           </n-button>
         </template>
         {{ tooltipText }}
@@ -15,23 +18,31 @@
 
 <script setup lang="ts">
 import { useVModel } from '@vueuse/core';
-import { ContentCopyFilled } from '@vicons/material';
-import { ref } from 'vue';
-import { copyToClipboard } from '@/utils/clipboard';
+import { AlertTriangle, Check, Copy } from '@vicons/tabler';
+import { useMessage } from 'naive-ui';
+import { computed } from 'vue';
+import { useCopyFeedback } from '@/composable/copy';
 
 const props = defineProps<{ value: string }>();
 const emit = defineEmits(['update:value']);
 
 const value = useVModel(props, 'value', emit);
-const tooltipText = ref('复制到剪贴板');
+const message = useMessage();
+const { status, copy } = useCopyFeedback();
+
+const tooltipText = computed(() => (status.value === 'failed' ? '复制失败,请手动复制' : '复制到剪贴板'));
+const statusIcon = computed(() =>
+  status.value === 'copied' ? Check : status.value === 'failed' ? AlertTriangle : Copy,
+);
 
 async function onCopyClicked() {
-  const ok = await copyToClipboard(value.value ?? '');
-  tooltipText.value = ok ? '已复制' : '复制失败,请手动复制';
-
-  setTimeout(() => {
-    tooltipText.value = '复制到剪贴板';
-  }, 2000);
+  const ok = await copy(value.value ?? '');
+  // 提示条是触屏上唯一可靠的反馈(tooltip 需要 hover)
+  if (ok) {
+    message.success('已复制');
+  } else {
+    message.error('复制失败:浏览器不允许访问剪贴板,请手动选择文本复制');
+  }
 }
 </script>
 

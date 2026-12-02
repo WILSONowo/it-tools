@@ -18,7 +18,7 @@
               </n-form-item>
             </n-gi>
           </n-grid>
-          <n-form-item label="容错级别" label-placement="top" style="margin: 16px 0 0">
+          <n-form-item label="容错级别" label-placement="top" style="margin: var(--app-space-4) 0 0">
             <n-select
               v-model:value="errorCorrectionLevel"
               :options="errorCorrectionLevels.map((value) => ({ label: errorCorrectionLabels[value], value }))"

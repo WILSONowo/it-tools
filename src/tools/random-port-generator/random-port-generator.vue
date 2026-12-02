@@ -5,7 +5,7 @@
         <div class="port">{{ port }}</div>
       </n-form-item>
     </n-form>
-    <n-space justify="center" style="margin-top: 4px">
+    <n-space justify="center" style="margin-top: var(--app-space-1)">
       <n-button type="primary" @click="refreshPort">刷新</n-button>
       <n-button secondary :disabled="!port" @click="copy">复制</n-button>
     </n-space>
@@ -15,9 +15,11 @@
 <script setup lang="ts">
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { useCopy } from '@/composable/copy';
+import { useThemeVars } from 'naive-ui';
 import { generatePort } from './random-port-generator.model';
 
 const [port, refreshPort] = computedRefreshable(() => String(generatePort()));
+const themeVars = useThemeVars();
 
 const { copy } = useCopy({ source: port, text: '端口已复制到剪贴板' });
 </script>
@@ -25,13 +27,14 @@ const { copy } = useCopy({ source: port, text: '端口已复制到剪贴板' });
 <style lang="less" scoped>
 .port {
   display: inline-block;
-  font-family: 'Consolas', 'Courier New', monospace;
+  font-family: var(--app-font-mono);
   font-size: 32px;
   line-height: 1.4;
-  color: var(--primary-color, inherit);
-  background: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.25);
-  border-radius: 4px;
-  padding: 4px 20px;
+  font-weight: 600;
+  color: v-bind('themeVars.primaryColor');
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: var(--app-space-1) 20px;
 }
 </style>

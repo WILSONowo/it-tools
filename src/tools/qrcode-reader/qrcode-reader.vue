@@ -7,12 +7,12 @@
     <n-tabs type="line" default-value="image" @update:value="onTabChange">
       <n-tab-pane name="image" tab="图片识别">
         <n-upload :show-file-list="false" :on-before-upload="onImage" accept="image/*" style="width: 100%">
-          <n-upload-dragger style="padding: 24px 0">
+          <n-upload-dragger style="padding: var(--app-space-6) 0">
             <n-icon size="40" :depth="3" :component="ImageIcon" />
             <n-p style="margin: 6px 0 0">点击上传包含二维码的图片</n-p>
           </n-upload-dragger>
         </n-upload>
-        <div v-if="previewUrl" style="text-align: center; margin-top: 12px">
+        <div v-if="previewUrl" style="text-align: center; margin-top: var(--app-space-3)">
           <img :src="previewUrl" style="max-height: 320px; max-width: 100%" alt="preview" />
         </div>
       </n-tab-pane>
@@ -30,14 +30,14 @@
 
     <n-divider v-if="result" />
     <template v-if="result">
-      <n-alert type="success" :show-icon="false" style="margin-bottom: 8px">识别成功</n-alert>
+      <n-alert type="success" :show-icon="false" style="margin-bottom: var(--app-space-2)">识别成功</n-alert>
       <n-input :value="result" type="textarea" :autosize="{ minRows: 2 }" readonly />
       <n-space justify="center" style="margin-top: 10px">
         <n-button secondary @click="copyResult">复制</n-button>
       </n-space>
     </template>
     <n-text v-else-if="scanning" depth="3">正在扫描...</n-text>
-    <n-alert v-if="error" type="error" :show-icon="false" style="margin-top: 8px">{{ error }}</n-alert>
+    <n-alert v-if="error" type="error" :show-icon="false" style="margin-top: var(--app-space-2)">{{ error }}</n-alert>
   </n-card>
 </template>
 

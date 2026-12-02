@@ -1,6 +1,6 @@
 <template>
   <n-card title="chmod 权限计算">
-    <n-text depth="2" style="display: block; margin-bottom: 8px">权限位</n-text>
+    <n-text depth="2" style="display: block; margin-bottom: var(--app-space-2)">权限位</n-text>
     <n-table :bordered="false" :bottom-bordered="false" single-column class="permission-table">
       <thead>
         <tr>
@@ -21,7 +21,7 @@
       </tbody>
     </n-table>
 
-    <n-text depth="2" style="display: block; margin-bottom: 8px">八进制结果</n-text>
+    <n-text depth="2" style="display: block; margin-bottom: var(--app-space-2)">八进制结果</n-text>
     <div class="octal-result">
       {{ octal }}
     </div>
@@ -58,10 +58,11 @@ const octal = computed(() => computeChmodOctalRepresentation({ permissions: perm
 <style lang="less" scoped>
 .octal-result {
   text-align: center;
-  font-size: 50px;
-  font-family: monospace;
+  font-size: 40px;
+  font-family: var(--app-font-mono);
+  font-weight: 600;
   color: v-bind('themeVars.primaryColor');
-  margin: 20px 0;
+  margin: var(--app-space-5) 0;
 }
 .permission-table {
   td,

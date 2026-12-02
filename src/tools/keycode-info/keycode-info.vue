@@ -1,6 +1,6 @@
 <template>
   <div style="width: 100%">
-    <n-card style="text-align: center; padding: 40px 0; margin-bottom: 16px">
+    <n-card style="text-align: center; padding: 40px 0; margin-bottom: var(--app-space-4)">
       <n-h2 v-if="event">{{ event.key }}</n-h2>
       <n-text strong depth="3">按下键盘上想要查询信息的按键</n-text>
     </n-card>

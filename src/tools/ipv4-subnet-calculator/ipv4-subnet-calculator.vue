@@ -5,19 +5,21 @@
     </n-form-item>
 
     <div v-if="networkInfo">
-      <n-table>
-        <tbody>
-          <tr v-for="{ getValue, label, undefinedFallback } in sections" :key="label">
-            <td>
-              <n-text strong>{{ label }}</n-text>
-            </td>
-            <td>
-              <copyable-ip-like v-if="getValue(networkInfo)" :ip="getValue(networkInfo)"></copyable-ip-like>
-              <n-text v-else depth="3">{{ undefinedFallback }}</n-text>
-            </td>
-          </tr>
-        </tbody>
-      </n-table>
+      <div class="subnet-table-scroll">
+        <n-table>
+          <tbody>
+            <tr v-for="{ getValue, label, undefinedFallback } in sections" :key="label">
+              <td>
+                <n-text strong>{{ label }}</n-text>
+              </td>
+              <td>
+                <copyable-ip-like v-if="getValue(networkInfo)" :ip="getValue(networkInfo)"></copyable-ip-like>
+                <n-text v-else depth="3">{{ undefinedFallback }}</n-text>
+              </td>
+            </tr>
+          </tbody>
+        </n-table>
+      </div>
 
       <n-space style="margin-top: 14px" justify="space-between">
         <n-button tertiary :disabled="!canSwitch(-1)" @click="switchToBlock({ count: -1 })">
@@ -29,7 +31,11 @@
           <n-icon :component="ArrowRight" />
         </n-button>
       </n-space>
-      <n-text v-if="!canSwitch(-1) || !canSwitch(1)" depth="3" style="display: block; margin-top: 8px; font-size: 12px">
+      <n-text
+        v-if="!canSwitch(-1) || !canSwitch(1)"
+        depth="3"
+        style="display: block; margin-top: var(--app-space-2); font-size: var(--app-font-size-xs)"
+      >
         已到达 IPv4 地址空间的{{
           !canSwitch(-1) && !canSwitch(1) ? '两端' : !canSwitch(-1) ? '起始' : '末尾'
         }},没有更多子网
@@ -143,4 +149,10 @@ function switchToBlock({ count = 1 }: { count?: number }) {
 }
 </script>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+/* 窄屏下结果表比容器宽,允许表格自己横向滚动而不是把整页顶宽 */
+.subnet-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+</style>

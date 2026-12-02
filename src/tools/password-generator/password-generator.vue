@@ -1,6 +1,6 @@
 <template>
   <n-card>
-    <n-alert type="info" :show-icon="false" style="margin-bottom: 16px">
+    <n-alert type="info" :show-icon="false" style="margin-bottom: var(--app-space-4)">
       说明:请您妥善保管随机生成的密码,本站不会以任何方式存储生成的密码。
     </n-alert>
 
@@ -24,7 +24,7 @@
           <n-text style="padding: 0 4px">-</n-text>
           <n-input-number v-model:value="lengthMax" :min="1" :max="1000000" style="width: 160px" placeholder="可选" />
         </n-space>
-        <n-text depth="3" style="font-size: 12px; margin-left: 8px">
+        <n-text depth="3" style="font-size: var(--app-font-size-xs); margin-left: var(--app-space-2)">
           留空则按左侧单值;填写上限后,每个密码长度在区间内随机
         </n-text>
       </n-form-item>
@@ -37,7 +37,7 @@
         <n-input v-model:value="exclude" placeholder="可选" style="max-width: 480px" />
       </n-form-item>
 
-      <n-space justify="center" style="margin: 12px 0 16px">
+      <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
         <n-button type="primary" @click="generate">生成密码</n-button>
         <n-button secondary :disabled="!result" @click="copy">复制结果</n-button>
         <n-button secondary :disabled="!result" @click="download">下载</n-button>
@@ -46,23 +46,7 @@
     </n-form>
 
     <n-text depth="2" style="display: block; margin-bottom: 6px">生成结果</n-text>
-    <div
-      class="result-box"
-      style="
-        min-height: 250px;
-        max-height: 1000px;
-        overflow-y: auto;
-        white-space: pre-wrap;
-        word-break: break-all;
-        font-family: 'Consolas', 'Courier New', monospace;
-        font-size: 24px;
-        line-height: 32px;
-        background-color: rgba(128, 128, 128, 0.08);
-        border: 1px solid rgba(128, 128, 128, 0.25);
-        border-radius: 4px;
-        padding: 12px 14px;
-      "
-    >
+    <div class="app-result-box result-box">
       {{ result || '点击"生成密码"生成结果' }}
     </div>
   </n-card>
@@ -147,10 +131,17 @@ generate();
 
 <style scoped>
 .password-form :deep(.n-form-item) {
-  margin-bottom: 20px;
+  margin-bottom: var(--app-space-5);
 }
 
 .password-form :deep(.n-form-item:last-of-type) {
-  margin-bottom: 4px;
+  margin-bottom: var(--app-space-1);
+}
+
+.result-box {
+  min-height: 150px;
+  max-height: 420px;
+  font-size: 18px;
+  line-height: 1.7;
 }
 </style>

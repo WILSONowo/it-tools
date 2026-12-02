@@ -3,7 +3,7 @@
     <n-tabs type="line" default-value="percent">
       <n-tab-pane name="percent" tab="百分比">
         <n-form label-placement="top">
-          <n-grid y-gap="16" cols="2 600:4" x-gap="12" responsive="screen">
+          <n-grid y-gap="16" cols="2 600:4" x-gap="12">
             <n-gi>
               <n-form-item label="数值">
                 <n-input-number v-model:value="pValue" style="width: 100%" />
@@ -16,7 +16,7 @@
             </n-gi>
           </n-grid>
         </n-form>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button type="primary" secondary @click="percentOf">求百分比</n-button>
           <n-button secondary @click="valueOfPercent">百分比对应的值</n-button>
         </n-space>
@@ -26,7 +26,7 @@
             type="textarea"
             readonly
             :autosize="{ minRows: 2 }"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -38,11 +38,11 @@
               v-model:value="numbersInput"
               placeholder="1, 2, 3, 4, 5"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button secondary @click="computeStats">开始计算</n-button>
         </n-space>
         <n-form-item label="计算结果" label-placement="top">
@@ -51,7 +51,7 @@
             readonly
             type="textarea"
             :autosize="{ minRows: 3 }"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -63,11 +63,11 @@
               v-model:value="gcdInput"
               placeholder="12, 18, 24"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button secondary @click="computeGcdLcm">开始计算</n-button>
         </n-space>
         <n-form-item label="计算结果" label-placement="top">
@@ -76,7 +76,7 @@
             readonly
             type="textarea"
             :autosize="{ minRows: 2 }"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -91,7 +91,7 @@
             </div>
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button type="primary" secondary @click="simplifyFraction">约分</n-button>
         </n-space>
         <n-form-item label="计算结果" label-placement="top">
@@ -100,7 +100,7 @@
             readonly
             type="textarea"
             :autosize="{ minRows: 2 }"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -111,7 +111,7 @@
             <n-input-number v-model:value="primeN" :min="1" style="width: 200px" />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button type="primary" secondary @click="factorize">检查并分解</n-button>
         </n-space>
         <n-form-item label="计算结果" label-placement="top">
@@ -120,7 +120,7 @@
             readonly
             type="textarea"
             :autosize="{ minRows: 3 }"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
       </n-tab-pane>
@@ -258,7 +258,7 @@ factorize();
 .fraction-inputs {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--app-space-2);
 
   .fraction-slash {
     flex: 0 0 auto;

@@ -7,7 +7,7 @@
             v-model:value="inputNumeral"
             :min="1"
             :max="MAX_ARABIC_TO_ROMAN"
-            style="width: 220px"
+            style="width: 100%; max-width: 220px"
             :show-button="false"
           />
         </n-form-item>
@@ -19,10 +19,15 @@
       </div>
     </n-card>
 
-    <n-card title="罗马数字 → 阿拉伯数字" style="margin-top: 16px">
+    <n-card title="罗马数字 → 阿拉伯数字" style="margin-top: var(--app-space-4)">
       <n-form label-placement="left" label-width="200" :show-feedback="false">
         <n-form-item label="罗马数字" v-bind="validationRoman">
-          <n-input v-model:value="inputRoman" placeholder="如 XLII" style="width: 220px" spellcheck="false" />
+          <n-input
+            v-model:value="inputRoman"
+            placeholder="如 XLII"
+            style="width: 100%; max-width: 220px"
+            spellcheck="false"
+          />
         </n-form-item>
       </n-form>
       <div class="result-line">
@@ -80,23 +85,38 @@ const { copy: copyArabic } = useCopy({ source: outputNumeral, text: '阿拉伯�
 .result-line {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-top: 4px;
+  gap: var(--app-space-4);
+  margin-top: var(--app-space-1);
+  flex-wrap: wrap;
 }
 
 .result-label {
   width: 200px;
   flex: none;
-  font-size: 14px;
+  font-size: var(--app-font-size-base);
   color: rgba(128, 128, 128, 0.9);
   text-align: right;
-  padding-right: 16px;
+  padding-right: var(--app-space-4);
 }
 
 .result-value {
-  flex: 1;
+  flex: 1 1 120px;
+  min-width: 0;
   font-size: 24px;
-  font-family: 'Consolas', 'Courier New', monospace;
+  font-family: var(--app-font-mono);
   word-break: break-all;
+}
+
+// 窄屏:标签不再占 200px 右对齐,改为上方左对齐,数值与复制按钮不换行
+@media (max-width: 700px) {
+  .result-line {
+    gap: var(--app-space-2);
+  }
+
+  .result-label {
+    width: 100%;
+    text-align: left;
+    padding-right: 0;
+  }
 }
 </style>

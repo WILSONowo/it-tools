@@ -7,6 +7,8 @@ import type { Tool, ToolWithCategory } from './tools.types';
 
 const LEGACY_FAVORITES_KEY = 'favoriteToolsName';
 const FAVORITES_KEY = 'favoriteToolPaths';
+const RECENT_KEY = 'recentToolPaths';
+const MAX_RECENT = 8;
 
 /**
  * Favorites used to be stored by display name, so renaming a tool silently dropped it.
@@ -32,12 +34,22 @@ export const useToolStore = defineStore('tools', {
     favoriteToolPaths: useStorage<string[]>(FAVORITES_KEY, migrateLegacyFavorites(), undefined, {
       serializer: safeJsonSerializer<string[]>(() => [], isStringArray),
     }) as Ref<string[]>,
+    recentToolPaths: useStorage<string[]>(RECENT_KEY, [], undefined, {
+      serializer: safeJsonSerializer<string[]>(() => [], isStringArray),
+    }) as Ref<string[]>,
   }),
   getters: {
     favoriteTools(state) {
       return state.favoriteToolPaths
         .map((favoritePath) => toolsWithCategory.find(({ path }) => path === favoritePath))
         .filter(Boolean) as ToolWithCategory[]; // cast because .filter(Boolean) does not remove undefined from type
+    },
+
+    /** 最近打开过的工具(最新在前),用于搜索框空态和首页推荐 */
+    recentTools(state): ToolWithCategory[] {
+      return state.recentToolPaths
+        .map((recentPath) => toolsWithCategory.find(({ path }) => path === recentPath))
+        .filter(Boolean) as ToolWithCategory[];
     },
 
     tools(): ToolWithCategory[] {
@@ -63,6 +75,15 @@ export const useToolStore = defineStore('tools', {
 
     isToolFavorite({ tool }: { tool: MaybeRef<Tool> }) {
       return this.favoriteToolPaths.includes(get(tool).path);
+    },
+
+    /** 打开工具时记录,供搜索框空态展示"最近使用" */
+    recordToolVisit({ path }: { path: string }) {
+      if (!toolsWithCategory.some((tool) => tool.path === path)) return;
+      this.recentToolPaths = [path, ...this.recentToolPaths.filter((recentPath) => recentPath !== path)].slice(
+        0,
+        MAX_RECENT,
+      );
     },
   },
 });

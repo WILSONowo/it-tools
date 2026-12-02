@@ -2,7 +2,7 @@
   <div style="width: 100%">
     <n-card>
       <!-- 上部:左右两栏输入 -->
-      <n-grid y-gap="16" cols="1 800:2" x-gap="16" responsive="screen">
+      <n-grid y-gap="16" cols="1 800:2" x-gap="16">
         <n-gi>
           <n-form-item label="输入内容" label-placement="top">
             <n-input
@@ -22,14 +22,14 @@
               placeholder="-----BEGIN PUBLIC KEY----- 或 -----BEGIN PRIVATE KEY-----"
               :autosize="{ minRows: 8, maxRows: 16 }"
               spellcheck="false"
-              style="font-family: monospace; font-size: 12px"
+              style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
             />
           </n-form-item>
         </n-gi>
       </n-grid>
 
       <!-- 参数行 -->
-      <n-grid y-gap="16" cols="2 800:4" x-gap="12" responsive="screen" style="margin-top: 16px">
+      <n-grid y-gap="16" cols="2 800:4" x-gap="12" style="margin-top: var(--app-space-4)">
         <n-gi>
           <n-form-item label="密钥类型" label-placement="top">
             <n-select v-model:value="keyType" :options="keyTypeOptions" />
@@ -53,14 +53,16 @@
       </n-grid>
 
       <!-- 按钮行 -->
-      <n-space justify="center" style="margin: 16px 0">
+      <n-space justify="center" style="margin: var(--app-space-4) 0">
         <n-button type="primary" @click="doRsaEncrypt">RSA 加密</n-button>
         <n-button type="primary" @click="doRsaDecrypt">RSA 解密</n-button>
         <n-button secondary :disabled="!result" @click="copyResult">复制</n-button>
         <n-button secondary @click="clearAll">清空</n-button>
       </n-space>
 
-      <n-alert v-if="error" type="error" :show-icon="false" style="margin-bottom: 12px">{{ error }}</n-alert>
+      <n-alert v-if="error" type="error" :show-icon="false" style="margin-bottom: var(--app-space-3)">{{
+        error
+      }}</n-alert>
 
       <!-- 输出结果 -->
       <n-form-item label="输出结果" label-placement="top">
@@ -71,7 +73,7 @@
           placeholder="结果将显示在这里"
           :autosize="{ minRows: 5, maxRows: 14 }"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-card>

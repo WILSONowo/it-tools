@@ -10,7 +10,7 @@
       />
     </n-form-item>
 
-    <n-grid cols="1 600:3" x-gap="12" y-gap="12" responsive="screen" style="margin-bottom: 12px">
+    <n-grid cols="1 600:3" x-gap="12" y-gap="12" style="margin-bottom: var(--app-space-3)">
       <n-gi>
         <n-statistic label="总字符数" :value="totalChars" />
       </n-gi>
@@ -22,7 +22,7 @@
       </n-gi>
     </n-grid>
 
-    <n-alert type="info" :show-icon="false" style="margin-bottom: 12px">
+    <n-alert type="info" :show-icon="false" style="margin-bottom: var(--app-space-3)">
       该文本长度下的最大熵为 {{ maxEntropy.toFixed(2) }} bits/char(所有字符均不重复时)。
     </n-alert>
 
@@ -48,7 +48,7 @@
       </thead>
       <tbody>
         <tr v-for="item in frequencies" :key="item.char">
-          <td style="font-family: monospace">
+          <td style="font-family: var(--app-font-mono)">
             <n-tag v-if="item.char === ' '" :bordered="false" type="warning">空格</n-tag>
             <n-tag v-else-if="item.char === '\n'" :bordered="false" type="warning">换行</n-tag>
             <n-tag v-else-if="item.char === '\t'" :bordered="false" type="warning">制表符</n-tag>

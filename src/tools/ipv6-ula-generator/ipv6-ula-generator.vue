@@ -1,7 +1,7 @@
 <template>
   <div style="width: 100%">
     <n-card>
-      <n-alert title="说明" type="info" :show-icon="false" style="margin-bottom: 16px">
+      <n-alert title="说明" type="info" :show-icon="false" style="margin-bottom: var(--app-space-4)">
         本工具采用 IETF 建议的第一种方法:使用当前时间戳加上 MAC 地址,经 SHA1 哈希后取低 40 位,生成随机的 ULA 地址。
       </n-alert>
 

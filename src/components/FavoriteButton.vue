@@ -1,7 +1,14 @@
 <template>
   <n-tooltip trigger="hover">
     <template #trigger>
-      <n-button circle quaternary :type="buttonType" :style="{ opacity: isFavorite ? 1 : 0.2 }" @click="toggleFavorite">
+      <n-button
+        circle
+        quaternary
+        :type="buttonType"
+        :style="{ opacity: isFavorite ? 1 : 0.2 }"
+        :aria-label="isFavorite ? '取消收藏' : '加入收藏'"
+        @click="toggleFavorite"
+      >
         <template #icon>
           <n-icon :component="FavoriteFilled" />
         </template>

@@ -4,16 +4,16 @@
       <n-form-item label="文本">
         <n-input v-model:value="text" placeholder="输入一些内容..." @keyup.enter="refresh" />
       </n-form-item>
-      <n-form-item label="字体" label-placement="top" style="margin-top: 16px">
+      <n-form-item label="字体" label-placement="top" style="margin-top: var(--app-space-4)">
         <n-select v-model:value="font" :options="fontOptions" style="max-width: 300px" @update:value="refresh" />
       </n-form-item>
     </n-form>
-    <n-space justify="center" style="margin: 16px 0">
+    <n-space justify="center" style="margin: var(--app-space-4) 0">
       <n-button type="primary" :loading="loading" @click="refresh">生成</n-button>
       <n-button secondary @click="copy">复制</n-button>
     </n-space>
 
-    <n-alert v-if="fontUnavailable" type="warning" :show-icon="false" style="margin-bottom: 12px">
+    <n-alert v-if="fontUnavailable" type="warning" :show-icon="false" style="margin-bottom: var(--app-space-3)">
       字体 "{{ font }}" 加载失败,已改用 "Standard"。
     </n-alert>
 
@@ -25,7 +25,7 @@
         :autosize="{ minRows: 6 }"
         placeholder="ASCII 艺术字..."
         spellcheck="false"
-        style="font-family: monospace; font-size: 13px; line-height: 1.3"
+        style="font-family: var(--app-font-mono); font-size: var(--app-font-size-sm); line-height: 1.3"
       />
     </n-form-item>
   </n-card>

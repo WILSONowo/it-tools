@@ -1,7 +1,7 @@
 <template>
   <div>
     <n-form label-placement="left" label-width="150">
-      <n-space item-style="flex:1 1 0">
+      <n-space item-style="flex:1 1 200px">
         <n-form-item label="宽度(px)">
           <n-input-number v-model:value="width" placeholder="SVG 宽度..." min="1" />
         </n-form-item>
@@ -9,7 +9,7 @@
           <n-color-picker v-model:value="bgColor" :modes="['hex']" />
         </n-form-item>
       </n-space>
-      <n-space item-style="flex:1 1 0">
+      <n-space item-style="flex:1 1 200px">
         <n-form-item label="高度(px)">
           <n-input-number v-model:value="height" placeholder="SVG 高度..." min="1" />
         </n-form-item>
@@ -17,7 +17,7 @@
           <n-color-picker v-model:value="fgColor" :modes="['hex']" />
         </n-form-item>
       </n-space>
-      <n-space item-style="flex:1 1 0">
+      <n-space item-style="flex:1 1 200px">
         <n-form-item label="字号">
           <n-input-number v-model:value="fontSize" placeholder="字号..." min="1" />
         </n-form-item>
@@ -37,7 +37,7 @@
       <textarea-copyable :value="base64" copy-placement="none" />
     </n-form-item>
 
-    <n-space justify="center" style="margin-top: 12px">
+    <n-space justify="center" style="margin-top: var(--app-space-3)">
       <n-button secondary @click="copySVG()">复制 SVG</n-button>
       <n-button secondary @click="copyBase64()">复制 Base64</n-button>
       <n-button type="primary" secondary @click="download()">下载 SVG</n-button>

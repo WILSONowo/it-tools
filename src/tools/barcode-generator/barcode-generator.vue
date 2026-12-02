@@ -2,9 +2,9 @@
   <n-card>
     <n-form label-placement="top">
       <n-form-item label="内容">
-        <n-input v-model:value="content" placeholder="输入要编码的内容" style="font-family: monospace" />
+        <n-input v-model:value="content" placeholder="输入要编码的内容" style="font-family: var(--app-font-mono)" />
       </n-form-item>
-      <n-grid cols="1 700:3" x-gap="12" y-gap="4" responsive="screen">
+      <n-grid cols="1 700:3" x-gap="12" y-gap="4">
         <n-gi>
           <n-form-item label="类型" style="margin-bottom: 6px">
             <n-select v-model:value="format" :options="formatOptions" />
@@ -23,14 +23,16 @@
       </n-grid>
     </n-form>
 
-    <n-space justify="center" style="margin: 8px 0 14px">
+    <n-space justify="center" style="margin: var(--app-space-2) 0 14px">
       <n-button type="primary" @click="generate">生成</n-button>
       <n-button secondary @click="downloadPng">下载 PNG</n-button>
       <n-button secondary @click="downloadSvg">下载 SVG</n-button>
     </n-space>
 
-    <div v-if="error" style="color: #d03050; margin-bottom: 8px">{{ error }}</div>
-    <div ref="svgWrap" style="text-align: center; background: #fff; padding: 12px; border-radius: 6px"></div>
+    <n-alert v-if="error" type="error" :show-icon="false" style="margin-bottom: var(--app-space-2)">{{
+      error
+    }}</n-alert>
+    <div ref="svgWrap" class="barcode-preview"></div>
   </n-card>
 </template>
 
@@ -109,3 +111,15 @@ function downloadSvg() {
 
 onMounted(generate);
 </script>
+
+<style scoped>
+/* 条码必须在白底上才可扫描;深色主题下用描边和内边距让它看起来像一块"画布" */
+.barcode-preview {
+  text-align: center;
+  background: #fff;
+  padding: var(--app-space-3);
+  border-radius: var(--app-radius);
+  border: 1px solid var(--app-border);
+  overflow-x: auto;
+}
+</style>

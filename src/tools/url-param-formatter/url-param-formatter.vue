@@ -11,7 +11,7 @@
               :autosize="{ minRows: 3 }"
               placeholder="https://x.com/path?a=1&b=hello%20world&c=3"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-space justify="center" style="margin-bottom: 10px">
@@ -26,7 +26,7 @@
               readonly
               :autosize="{ minRows: 5 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-space justify="center">
@@ -45,7 +45,7 @@
               :autosize="{ minRows: 5 }"
               placeholder="a=1&#10;b=hello world&#10;c=3"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-form-item label="编码" style="margin-bottom: 10px">
@@ -58,7 +58,7 @@
             <n-button type="primary" @click="buildQueryString">生成 Query</n-button>
           </n-space>
           <n-form-item label="完整 URL(可选拼接)" style="margin-bottom: 6px">
-            <n-input :value="queryOutput" readonly style="font-family: monospace" />
+            <n-input :value="queryOutput" readonly style="font-family: var(--app-font-mono)" />
           </n-form-item>
           <n-space justify="center">
             <n-button secondary :disabled="!queryOutput" @click="copyQuery">复制</n-button>

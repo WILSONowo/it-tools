@@ -6,15 +6,15 @@
         circle
         quaternary
         tag="a"
-        href="https://github.com/CorentinTh/it-tools"
+        :href="repoUrl"
         rel="noopener"
         target="_blank"
-        aria-label="IT-Tools GitHub 仓库"
+        aria-label="项目源码仓库"
       >
         <n-icon size="25" :component="BrandGithub" />
       </n-button>
     </template>
-    GitHub 仓库
+    项目源码仓库
   </n-tooltip>
 
   <n-tooltip trigger="hover">
@@ -37,23 +37,38 @@
 
   <n-tooltip trigger="hover">
     <template #trigger>
-      <n-button size="large" circle quaternary aria-label="切换深/浅色模式" @click="isDarkTheme = !isDarkTheme">
-        <n-icon v-if="isDarkTheme" size="25" :component="Sun" />
-        <n-icon v-else size="25" :component="Moon" />
+      <n-button
+        size="large"
+        circle
+        quaternary
+        :aria-label="`主题:${themeLabel},点击切换`"
+        @click="cycleThemePreference"
+      >
+        <n-icon size="25" :component="themeIcon" />
       </n-button>
     </template>
-    <span v-if="isDarkTheme">浅色模式</span>
-    <span v-else>深色模式</span>
+    主题:{{ themeLabel }}(点击切换)
   </n-tooltip>
 </template>
 
 <script setup lang="ts">
 import { useStyleStore } from '@/stores/style.store';
-import { BrandGithub, Moon, Sun, User } from '@vicons/tabler';
-import { toRefs } from 'vue';
+import { BrandGithub, Devices, Moon, Sun, User } from '@vicons/tabler';
+import { computed } from 'vue';
+import { config } from '@/config';
 
 const styleStore = useStyleStore();
-const { isDarkTheme } = toRefs(styleStore);
+const repoUrl = config.app.repoUrl;
+
+const themeLabel = computed(() => styleStore.themePreferenceLabel);
+const themeIcon = computed(() => {
+  if (styleStore.themePreference === 'auto') return Devices;
+  return styleStore.isDarkTheme ? Moon : Sun;
+});
+
+function cycleThemePreference() {
+  styleStore.cycleThemePreference();
+}
 </script>
 
 <style lang="less" scoped>

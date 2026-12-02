@@ -10,7 +10,7 @@
               :autosize="{ minRows: 5 }"
               placeholder="Hello 世界 😀"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-form-item label="编码格式">
@@ -26,11 +26,11 @@
               readonly
               :autosize="{ minRows: 4 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 8px 0 4px">
+        <n-space justify="center" style="margin: var(--app-space-2) 0 4px">
           <n-button type="primary" @click="toUnicode">编码</n-button>
           <n-button secondary :disabled="!unicodeOutput" @click="copyEncoded">复制</n-button>
         </n-space>
@@ -45,7 +45,7 @@
               :autosize="{ minRows: 5 }"
               placeholder="\u0048\u0065\u006c\u006c\u006f \u4e16\u754c \ud83d\ude00"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
           <n-form-item label="解码结果" :feedback="decodeFeedback" :validation-status="decodeStatus">
@@ -55,11 +55,11 @@
               readonly
               :autosize="{ minRows: 4 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
         </n-form>
-        <n-space justify="center" style="margin: 8px 0 4px">
+        <n-space justify="center" style="margin: var(--app-space-2) 0 4px">
           <n-button type="primary" @click="fromUnicode">解码</n-button>
           <n-button secondary :disabled="!plainOutput" @click="copyDecoded">复制</n-button>
         </n-space>
@@ -128,6 +128,6 @@ function decodeUnicodeEscapes(source: string): string {
 toUnicode();
 fromUnicode();
 
-const { copy: copyEncoded } = useCopy({ source: unicodeOutput, text: 'Encoded copied to the clipboard' });
-const { copy: copyDecoded } = useCopy({ source: plainOutput, text: 'Decoded copied to the clipboard' });
+const { copy: copyEncoded } = useCopy({ source: unicodeOutput, text: '已复制编码结果' });
+const { copy: copyDecoded } = useCopy({ source: plainOutput, text: '已复制解码结果' });
 </script>

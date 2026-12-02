@@ -2,11 +2,11 @@
   <div style="width: 100%">
     <n-card>
       <n-form label-placement="left" label-width="110" :show-feedback="false">
-        <div v-for="{ name, elements } of sections" :key="name" style="margin-bottom: 24px">
+        <div v-for="{ name, elements } of sections" :key="name" style="margin-bottom: var(--app-space-6)">
           <n-text strong depth="2" style="display: block; margin-bottom: 10px">{{ name }}</n-text>
 
           <div v-for="{ key, type, label, placeholder, ...element } of elements" :key="key" class="field-row">
-            <n-text class="field-label" style="font-size: 13px">{{ label }}</n-text>
+            <n-text class="field-label" style="font-size: var(--app-font-size-sm)">{{ label }}</n-text>
             <div class="field-control">
               <n-input v-if="type === 'input'" v-model:value="metadata[key]" :placeholder="placeholder" />
               <n-dynamic-input
@@ -28,7 +28,7 @@
         </div>
       </n-form>
 
-      <n-form-item label="meta 标签" label-placement="top" style="margin: 16px 0 0">
+      <n-form-item label="meta 标签" label-placement="top" style="margin: var(--app-space-4) 0 0">
         <textarea-copyable :value="metaTags" language="html" />
       </n-form-item>
     </n-card>
@@ -88,8 +88,8 @@ const metaTags = computed(() => {
 .field-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--app-space-3);
+  margin-bottom: var(--app-space-3);
 
   .field-label {
     flex: 0 0 110px;

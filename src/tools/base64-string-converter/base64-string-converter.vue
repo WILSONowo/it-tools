@@ -1,101 +1,128 @@
 <template>
-  <n-grid y-gap="16" cols="1 800:2" x-gap="16" responsive="screen">
-    <n-gi>
-      <n-card title="字符串转 Base64">
-        <n-form label-placement="top">
-          <n-form-item label="待编码的字符串">
-            <n-input
-              v-model:value="textInput"
-              type="textarea"
-              placeholder="在此输入字符串..."
-              :autosize="{ minRows: 4 }"
-              spellcheck="false"
-            />
-          </n-form-item>
-
-          <n-form-item label="URL 安全(用 - _ 替代 + /,去掉 =)" label-placement="left" style="margin: 0">
-            <n-switch v-model:value="urlSafe" />
-          </n-form-item>
-
-          <n-form-item label="字符串的 Base64" label-placement="top" style="margin-top: 16px">
-            <n-input
-              :value="base64Output"
-              type="textarea"
-              readonly
-              placeholder="输入字符串的 Base64 编码将显示在这里"
-              :autosize="{ minRows: 4 }"
-              spellcheck="false"
-              style="font-family: monospace; font-size: 13px"
-            />
-          </n-form-item>
-        </n-form>
-
-        <n-space justify="center" style="margin-top: 16px">
-          <n-button secondary @click="copyTextBase64()">复制 Base64</n-button>
+  <section class="codec" aria-label="Base64 转换区">
+    <div class="controls">
+      <n-radio-group v-model:value="direction" aria-label="转换方向">
+        <n-radio-button value="encode">编码</n-radio-button>
+        <n-radio-button value="decode">解码</n-radio-button>
+      </n-radio-group>
+      <n-checkbox v-model:checked="urlSafe">URL 安全模式</n-checkbox>
+    </div>
+    <div class="panes">
+      <div class="pane">
+        <label for="b64-source">{{ encoding ? '原文' : 'Base64 输入' }}</label>
+        <n-input
+          v-model:value="source"
+          type="textarea"
+          :input-props="{ id: 'b64-source' }"
+          :rows="7"
+          :placeholder="encoding ? '输入 UTF-8 文本' : '粘贴 Base64 字符串'"
+          :status="invalid ? 'error' : undefined"
+          spellcheck="false"
+        />
+        <p v-if="invalid" role="alert">格式无效。请检查字符和结尾的填充符；含 - 或 _ 的输入请使用 URL 安全模式。</p>
+        <example-button @fill="source = encoding ? example : encodeBase64(example, { urlSafe })" />
+      </div>
+      <div class="pane">
+        <label for="b64-result">{{ encoding ? 'Base64 结果' : '解码文本' }}</label>
+        <n-input
+          :value="result"
+          type="textarea"
+          readonly
+          :input-props="{ id: 'b64-result' }"
+          :rows="7"
+          placeholder="转换结果"
+          spellcheck="false"
+        />
+        <n-space>
+          <n-button type="primary" :disabled="!result" @click="copy()">复制结果</n-button>
+          <n-button secondary :disabled="!result" @click="reverse">{{
+            encoding ? '用结果解码' : '用结果编码'
+          }}</n-button>
         </n-space>
-      </n-card>
-    </n-gi>
-    <n-gi>
-      <n-card title="Base64 转字符串">
-        <n-form label-placement="top">
-          <n-form-item label="URL 安全(接受 - _ 与缺省的 =)" label-placement="left" style="margin: 0">
-            <n-switch v-model:value="urlSafe" />
-          </n-form-item>
-
-          <n-form-item label="待解码的 Base64 字符串" style="margin: 0" v-bind="b64Validation.attrs">
-            <n-input
-              v-model:value="base64Input"
-              type="textarea"
-              placeholder="待解码的 Base64 字符串..."
-              :autosize="{ minRows: 4 }"
-              spellcheck="false"
-              style="font-family: monospace; font-size: 13px"
-            />
-          </n-form-item>
-
-          <n-form-item label="解码后的字符串" label-placement="top" style="margin-top: 16px">
-            <n-input
-              :value="textOutput"
-              type="textarea"
-              readonly
-              placeholder="解码结果将显示在这里"
-              :autosize="{ minRows: 4 }"
-              spellcheck="false"
-            />
-          </n-form-item>
-        </n-form>
-
-        <n-space justify="center" style="margin-top: 16px">
-          <n-button secondary @click="copyText()">复制解码结果</n-button>
-        </n-space>
-      </n-card>
-    </n-gi>
-  </n-grid>
+      </div>
+    </div>
+    <router-link to="/base64-file-converter">文件与 Base64 互转</router-link>
+  </section>
 </template>
 
 <script setup lang="ts">
-import { useCopy } from '@/composable/copy';
-import { useValidation } from '@/composable/validation';
-import { withDefaultOnError } from '@/utils/defaults';
 import { computed, ref } from 'vue';
-import { decodeBase64, encodeBase64, isValidBase64Input } from './base64-string-converter.service';
+import { useCopy } from '@/composable/copy';
+import ExampleButton from '@/components/ExampleButton.vue';
+import { decodeBase64, encodeBase64 } from './base64-string-converter.service';
 
+const example = '你好，世界 🌍';
+const direction = ref<'encode' | 'decode'>('encode');
+const encoding = computed(() => direction.value === 'encode');
 const urlSafe = ref(false);
-
-const textInput = ref('');
-const base64Output = computed(() => encodeBase64(textInput.value, { urlSafe: urlSafe.value }));
-const { copy: copyTextBase64 } = useCopy({ source: base64Output, text: 'Base64 字符串已复制到剪贴板' });
-
-const base64Input = ref('');
-const textOutput = computed(() =>
-  withDefaultOnError(() => decodeBase64(base64Input.value, { urlSafe: urlSafe.value }), ''),
-);
-const { copy: copyText } = useCopy({ source: textOutput, text: '字符串已复制到剪贴板' });
-const b64Validation = useValidation({
-  source: base64Input,
-  watch: [urlSafe],
-  rules: [
-    { message: '无效的 Base64 字符串', validator: (value) => isValidBase64Input(value, { urlSafe: urlSafe.value }) },
-  ],
+const drafts = ref({ encode: '', decode: '' });
+const source = computed({
+  get: () => drafts.value[direction.value],
+  set: (value: string) => (drafts.value[direction.value] = value),
 });
+const conversion = computed(() => {
+  try {
+    const convert = encoding.value ? encodeBase64 : decodeBase64;
+    return convert(source.value, { urlSafe: urlSafe.value });
+  } catch {
+    return null;
+  }
+});
+const invalid = computed(() => conversion.value === null);
+const result = computed(() => conversion.value ?? '');
+const { copy } = useCopy({ source: result, text: '转换结果已复制' });
+
+function reverse() {
+  const value = result.value;
+  direction.value = encoding.value ? 'decode' : 'encode';
+  source.value = value;
+}
 </script>
+
+<style scoped>
+.codec {
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.controls,
+.pane {
+  padding: 16px;
+}
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--app-surface);
+}
+.panes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.pane {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pane label {
+  font-size: 16px;
+  font-weight: 600;
+}
+.pane p {
+  margin: 0;
+}
+.pane :deep(textarea) {
+  font-family: var(--app-font-mono);
+}
+.codec > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 16px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+</style>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <n-grid cols="2" x-gap="20" y-gap="20" responsive="screen">
+    <n-grid cols="1 s:2" x-gap="20" y-gap="20" responsive="screen">
       <n-gi>
         <n-form-item label="原始文本">
           <n-input
@@ -25,7 +25,8 @@
       </n-gi>
     </n-grid>
 
-    <n-space align="center" style="margin: 8px 0">
+    <n-space align="center" style="margin: var(--app-space-2) 0">
+      <n-button size="small" secondary @click="fillExample">填入示例</n-button>
       <n-checkbox v-model:checked="showLineNumbers">行号</n-checkbox>
       <n-checkbox v-model:checked="ignoreWhitespace">忽略空白</n-checkbox>
       <n-checkbox v-model:checked="charDiff">词/字符级对比</n-checkbox>
@@ -86,6 +87,22 @@ onBeforeUnmount(() => clearTimeout(debounceTimer));
 const showLineNumbers = ref(true);
 const ignoreWhitespace = ref(false);
 const charDiff = ref(true);
+
+// 一段有增/删/改与行内小改动的示例,便于看出三种着色与词级高亮
+const EXAMPLE_OLD = `# 发布说明 v1.2
+- 新增: JSON 格式化支持注释
+- 修复: 正则测试在无 /g 时卡死
+- 优化: 首页加载速度`;
+const EXAMPLE_NEW = `# 发布说明 v1.3
+- 新增: JSON 格式化支持注释与单引号
+- 修复: 正则测试在无 /g 时卡死
+- 优化: 首页加载速度与移动端排版
+- 文档: 补充 12 个工具的说明`;
+
+function fillExample() {
+  original.value = EXAMPLE_OLD;
+  modified.value = EXAMPLE_NEW;
+}
 
 type RowType = 'equal' | 'add' | 'remove' | 'change';
 type Row = {
@@ -168,8 +185,8 @@ const statistics = computed(() => {
 
 <style scoped lang="less">
 .diff-table {
-  font-family: 'Consolas', 'Courier New', monospace;
-  font-size: 13px;
+  font-family: var(--app-font-mono);
+  font-size: var(--app-font-size-sm);
   line-height: 1.6;
 }
 
@@ -189,7 +206,7 @@ const statistics = computed(() => {
 .diff-ln {
   flex: 0 0 3.2em;
   text-align: right;
-  padding-right: 8px;
+  padding-right: var(--app-space-2);
   opacity: 0.5;
   user-select: none;
 }

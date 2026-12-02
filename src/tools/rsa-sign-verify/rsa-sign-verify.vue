@@ -4,7 +4,7 @@
       <n-tabs type="line" default-value="sign">
         <!-- 签名 -->
         <n-tab-pane name="sign" tab="签名">
-          <n-grid y-gap="16" cols="1 800:2" x-gap="16" responsive="screen">
+          <n-grid y-gap="16" cols="1 800:2" x-gap="16">
             <n-gi>
               <n-form-item label="输入内容" label-placement="top">
                 <n-input
@@ -24,13 +24,13 @@
                   placeholder="-----BEGIN PRIVATE KEY-----"
                   :autosize="{ minRows: 8, maxRows: 14 }"
                   spellcheck="false"
-                  style="font-family: monospace; font-size: 12px"
+                  style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
                 />
               </n-form-item>
             </n-gi>
           </n-grid>
 
-          <n-space align="center" style="margin-top: 16px" :wrap="true">
+          <n-space align="center" style="margin-top: var(--app-space-4)" :wrap="true">
             <n-form-item label="哈希算法" label-placement="left" style="margin: 0 16px 0 0">
               <n-select v-model:value="signHash" :options="hashOptions" style="width: 200px" />
             </n-form-item>
@@ -39,12 +39,12 @@
             </n-form-item>
           </n-space>
 
-          <n-space justify="center" style="margin: 16px 0">
+          <n-space justify="center" style="margin: var(--app-space-4) 0">
             <n-button type="primary" @click="doSign">签名</n-button>
             <n-button secondary @click="clearSign">清空</n-button>
           </n-space>
 
-          <n-alert v-if="signError" type="error" :show-icon="false" style="margin-bottom: 12px">{{
+          <n-alert v-if="signError" type="error" :show-icon="false" style="margin-bottom: var(--app-space-3)">{{
             signError
           }}</n-alert>
 
@@ -56,17 +56,17 @@
               placeholder="签名结果将显示在这里"
               :autosize="{ minRows: 4, maxRows: 10 }"
               spellcheck="false"
-              style="font-family: monospace"
+              style="font-family: var(--app-font-mono)"
             />
           </n-form-item>
-          <n-space justify="center" style="margin-top: 12px">
+          <n-space justify="center" style="margin-top: var(--app-space-3)">
             <n-button secondary :disabled="!signature" @click="copySign">复制</n-button>
           </n-space>
         </n-tab-pane>
 
         <!-- 验证 -->
         <n-tab-pane name="verify" tab="验证">
-          <n-grid y-gap="16" cols="1 1200:3" x-gap="16" responsive="screen">
+          <n-grid y-gap="16" cols="1 900:3" x-gap="16">
             <n-gi>
               <n-form-item label="原始内容" label-placement="top">
                 <n-input
@@ -86,7 +86,7 @@
                   placeholder="-----BEGIN PUBLIC KEY-----"
                   :autosize="{ minRows: 8, maxRows: 14 }"
                   spellcheck="false"
-                  style="font-family: monospace; font-size: 12px"
+                  style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
                 />
               </n-form-item>
             </n-gi>
@@ -98,13 +98,13 @@
                   placeholder="待验证的签名"
                   :autosize="{ minRows: 8, maxRows: 14 }"
                   spellcheck="false"
-                  style="font-family: monospace; font-size: 12px"
+                  style="font-family: var(--app-font-mono); font-size: var(--app-font-size-xs)"
                 />
               </n-form-item>
             </n-gi>
           </n-grid>
 
-          <n-space align="center" style="margin-top: 16px" :wrap="true">
+          <n-space align="center" style="margin-top: var(--app-space-4)" :wrap="true">
             <n-form-item label="哈希算法" label-placement="left" style="margin: 0 16px 0 0">
               <n-select v-model:value="verifyHash" :options="hashOptions" style="width: 200px" />
             </n-form-item>
@@ -113,7 +113,7 @@
             </n-form-item>
           </n-space>
 
-          <n-space justify="center" style="margin: 16px 0">
+          <n-space justify="center" style="margin: var(--app-space-4) 0">
             <n-button type="primary" @click="doVerify">校验</n-button>
             <n-button secondary @click="clearVerify">清空</n-button>
           </n-space>

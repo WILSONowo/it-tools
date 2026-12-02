@@ -17,7 +17,7 @@
         <n-switch v-model:value="asHTML" />
       </n-form-item>
 
-      <n-space justify="center" style="margin: 12px 0 16px">
+      <n-space justify="center" style="margin: var(--app-space-3) 0 16px">
         <n-button type="primary" secondary @click="regenerate">重新生成</n-button>
         <n-button secondary @click="copy">复制结果</n-button>
       </n-space>

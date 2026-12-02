@@ -76,7 +76,7 @@ tryOnBeforeUnmount(() => {
 
   pre {
     background: v-bind('themeVars.codeColor');
-    font-family: monospace;
+    font-family: var(--app-font-mono);
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
 

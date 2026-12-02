@@ -8,17 +8,17 @@
           :autosize="{ minRows: 3 }"
           placeholder="01 03 00 00 00 0A"
           spellcheck="false"
-          style="font-family: monospace"
+          style="font-family: var(--app-font-mono)"
         />
       </n-form-item>
     </n-form>
-    <n-space justify="center" align="center" style="margin: 16px 0 0">
+    <n-space justify="center" align="center" style="margin: var(--app-space-4) 0 0">
       <n-button secondary @click="hexInput = ''">清空</n-button>
-      <n-checkbox v-model:checked="crcLowByteFirst" style="margin-left: 8px">
+      <n-checkbox v-model:checked="crcLowByteFirst" style="margin-left: var(--app-space-2)">
         CRC-16 低字节在前(仅影响 CRC-16 的显示顺序)
       </n-checkbox>
     </n-space>
-    <n-text depth="2" style="display: block; margin: 16px 0 8px">校验结果</n-text>
+    <n-text depth="2" style="display: block; margin: var(--app-space-4) 0 8px">校验结果</n-text>
     <n-table size="small">
       <thead>
         <tr>
@@ -30,8 +30,8 @@
       <tbody>
         <tr v-for="row in rows" :key="row.name">
           <td style="white-space: nowrap">{{ row.name }}</td>
-          <td style="font-family: monospace">{{ row.value }}</td>
-          <td style="opacity: 0.75; font-size: 12px">{{ row.note }}</td>
+          <td style="font-family: var(--app-font-mono)">{{ row.value }}</td>
+          <td style="opacity: 0.75; font-size: var(--app-font-size-xs)">{{ row.note }}</td>
         </tr>
       </tbody>
     </n-table>

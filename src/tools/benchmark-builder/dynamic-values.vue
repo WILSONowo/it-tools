@@ -11,7 +11,7 @@
       />
       <n-tooltip>
         <template #trigger>
-          <n-button circle quaternary @click="values.splice(index, 1)">
+          <n-button quaternary circle @click="values.splice(index, 1)">
             <template #icon>
               <n-icon :component="Trash" depth="3" />
             </template>

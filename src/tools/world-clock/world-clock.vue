@@ -6,25 +6,25 @@
 
     <n-form label-placement="left" label-width="90" :show-feedback="false" style="margin-bottom: 14px">
       <n-form-item label="添加时区">
-        <n-space align="center" :size="12">
+        <div class="zone-picker-row">
           <n-select
             v-model:value="selectedZone"
             :options="zoneOptions"
             filterable
-            style="width: 320px"
+            class="zone-select"
             placeholder="选择要添加的时区..."
             @update:value="addZone"
           />
           <n-button secondary @click="resetDefault">重置默认</n-button>
-        </n-space>
+        </div>
       </n-form-item>
     </n-form>
 
-    <n-grid cols="1 500:2 900:3 1400:4" x-gap="14" y-gap="14" responsive="screen">
+    <n-grid cols="1 500:2 900:3 1400:4" x-gap="14" y-gap="14">
       <n-gi v-for="zone in zones" :key="zone">
         <n-card size="small" style="text-align: center">
-          <n-text depth="3" style="font-size: 12px">{{ zone }}</n-text>
-          <div style="font-size: 26px; font-weight: 600; font-family: monospace">{{ formatZone(zone) }}</div>
+          <n-text depth="3" style="font-size: var(--app-font-size-xs)">{{ zone }}</n-text>
+          <div style="font-size: 26px; font-weight: 600; font-family: var(--app-font-mono)">{{ formatZone(zone) }}</div>
           <div style="opacity: 0.7">{{ weekdayIn(zone) }}</div>
           <n-button
             quaternary
@@ -121,3 +121,20 @@ function weekdayIn(zone: string): string {
   }
 }
 </script>
+
+<style scoped lang="less">
+/* 时区选择 + 重置按钮:宽屏一行,窄屏按钮换行、下拉自适应收缩 */
+.zone-picker-row {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.zone-select {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 320px;
+}
+</style>

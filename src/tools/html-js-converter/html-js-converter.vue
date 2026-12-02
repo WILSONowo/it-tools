@@ -9,7 +9,7 @@
             :autosize="{ minRows: 6 }"
             placeholder='<div class="card">Hello &amp; welcome</div>'
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
         <n-form-item label="引号风格">
@@ -19,7 +19,7 @@
             <n-radio-button value="template">` 反引号</n-radio-button>
           </n-radio-group>
         </n-form-item>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button secondary type="primary" @click="toJs">转换为 JS</n-button>
         </n-space>
         <n-form-item label="JS 字符串">
@@ -29,7 +29,7 @@
             readonly
             :autosize="{ minRows: 4 }"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
         <n-space justify="center">
@@ -49,10 +49,10 @@
             :autosize="{ minRows: 6 }"
             placeholder="'&lt;div class=&quot;card&quot;&gt;Hello &amp;amp; welcome&lt;/div&gt;'"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
-        <n-space justify="center" style="margin-bottom: 12px">
+        <n-space justify="center" style="margin-bottom: var(--app-space-3)">
           <n-button secondary type="primary" @click="toHtml">还原为 HTML</n-button>
         </n-space>
         <n-form-item label="HTML">
@@ -62,7 +62,7 @@
             readonly
             :autosize="{ minRows: 4 }"
             spellcheck="false"
-            style="font-family: monospace"
+            style="font-family: var(--app-font-mono)"
           />
         </n-form-item>
         <n-space justify="center">

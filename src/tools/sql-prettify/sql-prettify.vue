@@ -55,9 +55,13 @@
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          style="font-family: 'Consolas', monospace; font-size: 14px"
+          class="mono"
+          style="font-size: var(--app-font-size-base)"
         />
       </n-form-item>
+      <n-space justify="center" style="margin: -8px 0 16px">
+        <example-button @fill="rawSQL = EXAMPLE_SQL" />
+      </n-space>
       <n-form-item label="格式化结果" :show-feedback="false">
         <textarea-copyable :value="prettySQL" language="sql" :follow-height-of="inputElement" />
       </n-form-item>
@@ -67,9 +71,13 @@
 
 <script setup lang="ts">
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
+import ExampleButton from '@/components/ExampleButton.vue';
 import { useStyleStore } from '@/stores/style.store';
 import { format as formatSQL, type FormatFnOptions } from 'sql-formatter';
 import { computed, reactive, ref } from 'vue';
+
+const EXAMPLE_SQL =
+  "select u.id, u.name, count(o.id) as order_count from users u left join orders o on o.user_id = u.id where u.created_at > '2026-01-01' group by u.id, u.name having count(o.id) > 3 order by order_count desc limit 20;";
 
 const inputElement = ref<HTMLElement>();
 const styleStore = useStyleStore();

@@ -19,6 +19,7 @@ const styleStore = useStyleStore();
 const version = config.app.version;
 const commitSha = config.app.lastCommitSha.slice(0, 7);
 const repoUrl = config.app.repoUrl;
+const repoName = repoUrl.replace(/^https?:\/\/github\.com\//, '');
 
 const toolStore = useToolStore();
 
@@ -45,7 +46,9 @@ const tools = computed<ToolCategory[]>(() => [
           <navbar-buttons />
         </n-space>
 
-        <collapsible-tool-menu :tools-by-category="tools" />
+        <nav class="tool-nav" aria-label="工具导航">
+          <collapsible-tool-menu :tools-by-category="tools" />
+        </nav>
 
         <div class="footer">
           <div>
@@ -70,11 +73,19 @@ const tools = computed<ToolCategory[]>(() => [
               </n-button>
             </template>
           </div>
+          <div class="footer-links">
+            <router-link to="/about">关于</router-link>
+            <span class="dot">·</span>
+            <a :href="repoUrl" target="_blank" rel="noopener">源码</a>
+            <span class="dot">·</span>
+            <span>所有处理均在浏览器本地完成</span>
+          </div>
           <div>
             © {{ new Date().getFullYear() }}
-            <n-button text tag="a" target="_blank" rel="noopener" type="primary" href="https://github.com/CorentinTh">
-              Corentin Thomasset
+            <n-button text tag="a" target="_blank" rel="noopener" type="primary" :href="repoUrl">
+              {{ repoName }}
             </n-button>
+            <span class="based-on">,基于 IT-Tools</span>
           </div>
         </div>
       </div>
@@ -115,7 +126,9 @@ const tools = computed<ToolCategory[]>(() => [
 
         <navbar-buttons v-if="!styleStore.isSmallScreen" />
       </div>
-      <slot />
+      <main id="main-content" tabindex="-1" class="main-content">
+        <slot />
+      </main>
     </template>
   </menu-layout>
 </template>
@@ -137,6 +150,28 @@ const tools = computed<ToolCategory[]>(() => [
   color: #838587;
   margin-top: 20px;
   padding: 20px 0;
+  font-size: 12px;
+  line-height: 1.9;
+
+  .footer-links {
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .dot {
+      margin: 0 6px;
+      opacity: 0.5;
+    }
+  }
+
+  .based-on {
+    opacity: 0.75;
+  }
 }
 
 .sider-content {
@@ -202,5 +237,15 @@ const tools = computed<ToolCategory[]>(() => [
     // width: 100%;
     flex-grow: 1;
   }
+}
+
+// 跳转链接的落点:用键盘或读屏跳过来时不要把整个容器框出来
+.main-content {
+  display: block;
+  outline: none;
+}
+
+.tool-nav {
+  display: block;
 }
 </style>

@@ -1,26 +1,7 @@
 export const MAX_GENERATED_URLS = 10000;
 
 export function parseVarConfig(text: string): Map<string, string[]> {
-  const vars = new Map<string, string[]>();
-  for (const line of text.split('\n')) {
-    const eq = line.indexOf('=');
-    if (eq < 0) {
-      continue;
-    }
-    const name = line.slice(0, eq).trim();
-    if (!name) {
-      continue;
-    }
-    const values = line
-      .slice(eq + 1)
-      .split('|')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (values.length) {
-      vars.set(name, values);
-    }
-  }
-  return vars;
+  return describeVarConfig(text).variables;
 }
 
 export function countCombinations(vars: Map<string, string[]>) {
@@ -29,6 +10,85 @@ export function countCombinations(vars: Map<string, string[]>) {
     count *= values.length;
   }
   return count;
+}
+
+export type VarLineStatus = 'ok' | 'ignored';
+
+export interface VarLineInfo {
+  lineNumber: number;
+  raw: string;
+  status: VarLineStatus;
+  /** 被忽略的原因;status 为 ok 时为空 */
+  reason?: string;
+  name?: string;
+  values?: string[];
+}
+
+export interface VarConfigSummary {
+  lines: VarLineInfo[];
+  variables: Map<string, string[]>;
+  combinationCount: number;
+  validLineCount: number;
+  ignoredLineCount: number;
+}
+
+/**
+ * 逐行解释 `name = v1 | v2` 配置,用于生成前的实时预览。
+ * 规则与 `parseVarConfig` 完全一致:没有 `=`、参数名为空、取值为空的行都会被忽略。
+ */
+export function describeVarConfig(text: string): VarConfigSummary {
+  const lines: VarLineInfo[] = [];
+  const variables = new Map<string, string[]>();
+  const effectiveLines = new Map<string, VarLineInfo>();
+
+  text.split('\n').forEach((raw, index) => {
+    const lineNumber = index + 1;
+    if (raw.trim() === '') {
+      return;
+    }
+
+    const eq = raw.indexOf('=');
+    if (eq < 0) {
+      lines.push({ lineNumber, raw: raw.trim(), status: 'ignored', reason: '缺少 = 号' });
+      return;
+    }
+
+    const name = raw.slice(0, eq).trim();
+    if (!name) {
+      lines.push({ lineNumber, raw: raw.trim(), status: 'ignored', reason: '参数名为空' });
+      return;
+    }
+
+    const values = raw
+      .slice(eq + 1)
+      .split('|')
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (values.length === 0) {
+      lines.push({ lineNumber, raw: raw.trim(), status: 'ignored', reason: '没有取值' });
+      return;
+    }
+
+    const previous = effectiveLines.get(name);
+    if (previous) {
+      previous.status = 'ignored';
+      previous.reason = `已被第 ${lineNumber} 行的同名参数覆盖`;
+    }
+    const info: VarLineInfo = { lineNumber, raw: raw.trim(), status: 'ok', name, values };
+    variables.set(name, values);
+    effectiveLines.set(name, info);
+    lines.push(info);
+  });
+
+  const validLineCount = variables.size;
+
+  return {
+    lines,
+    variables,
+    combinationCount: variables.size === 0 ? 0 : countCombinations(variables),
+    validLineCount,
+    ignoredLineCount: lines.length - validLineCount,
+  };
 }
 
 function cartesian<T>(arrays: T[][]): T[][] {

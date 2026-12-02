@@ -2,6 +2,9 @@
   <div>
     <n-card>
       <n-input v-model:value="clearText" type="textarea" placeholder="待哈希的字符串..." rows="3" />
+      <n-space justify="end" style="margin-top: var(--app-space-2)">
+        <example-button @fill="clearText = EXAMPLE_TEXT" />
+      </n-space>
 
       <n-divider />
 
@@ -17,7 +20,7 @@
         />
       </n-form-item>
 
-      <div v-for="algo in algoNames" :key="algo" style="margin: 5px 0">
+      <div v-for="algo in algoNames" :key="algo" class="mono" style="margin: 5px 0">
         <n-input-group>
           <n-input-group-label style="flex: 0 0 120px"> {{ algo }} </n-input-group-label>
           <input-copyable :value="hashResults[algo] ?? ''" readonly />
@@ -32,8 +35,11 @@ import { useQueryParam } from '@/composable/queryParams';
 import { enc, lib, MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA384, SHA512 } from 'crypto-js';
 import { createSHA3, createSM3 } from 'hash-wasm';
 import { ref, watch } from 'vue';
+import ExampleButton from '@/components/ExampleButton.vue';
 import InputCopyable from '../../components/InputCopyable.vue';
 import { convertHexToBin } from './hash-text.service';
+
+const EXAMPLE_TEXT = '在线工具箱 · password123';
 
 // crypto-js's SHA3 is the pre-standard Keccak, not FIPS 202 SHA3; use hash-wasm for SHA3 and SM3.
 const syncAlgos = {
